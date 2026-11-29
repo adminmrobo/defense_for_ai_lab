@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="uz"><head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "defense_for_ai_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oxirgi bob · amaliy mashgʻulot xonasi — imtihon xavfsizligi boshqaruv xonasi | AI xulosa toʻsigʻi boʻyicha bahs</title>
+<meta name="description" content="Imtihon xonasi toʻsigʻi byudjetini tuzish, qaror chegarasini surish va kirish statistik filtri chegarasini belgilashni oʻzingiz boshqaradigan simulyator.">
+<meta property="og:title" content="Amaliy mashgʻulot xonasi — imtihon xavfsizligi boshqaruv xonasi">
+<meta property="og:image" content="../assets/img/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%231d9b5f%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--rule:#dfe3ec;--soft:#f6f7fb;--text:#1f2330;--muted:#5d6475;--env:#1d9b5f;--env-soft:#effaf4;--dec:#2f6fdb;--dec-soft:#eaf1fd;--ok:#1d9b5f;--bad:#d23c3c;--warn:#c7860b;--doc:#7c5cd6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--text);font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.75;word-break:keep-all;overflow-x:hidden}
+.wrap{max-width:1060px;margin:0 auto;padding:0 1.1rem}
+header{padding:2rem 0 1rem}
+header a{font-size:13.5px;color:var(--dec)}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.3;margin:.4rem 0}
+.lead{color:var(--muted)}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.2rem 0 1rem;border-bottom:1px solid var(--rule)}
+.tabs a{padding:.55rem 1rem;text-decoration:none;color:var(--muted);font-weight:700;border-bottom:3px solid transparent;font-size:14.5px}
+.tabs a.on{color:var(--text);border-color:var(--text)}
+.scene{display:none}.scene.on{display:block}
+.situ{background:var(--soft);border-radius:12px;padding:1rem 1.1rem;font-size:15px;margin-bottom:1rem}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+.grid2>*{min-width:0}
+.ctl{border-radius:12px;padding:.9rem 1rem;border:1px solid}
+.ctl.env{background:var(--env-soft);border-color:#b6e3c8}.ctl.dec{background:var(--dec-soft);border-color:#b9cff5}
+.ctl h4{font-size:14px;margin-bottom:.4rem}.ctl.env h4{color:var(--env)}.ctl.dec h4{color:var(--dec)}
+.ctl label{display:flex;gap:.5rem;align-items:center;font-size:14px;margin:.35rem 0;flex-wrap:wrap}
+.ctl input[type=range]{width:160px}
+.ctl output{font-weight:700;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.card{border:1px solid var(--rule);border-radius:10px;padding:.6rem .8rem}
+.card span{font-size:12px;color:var(--muted);display:block}
+.card b{font-size:20px;font-variant-numeric:tabular-nums}
+.card.good b{color:var(--ok)}.card.bad b{color:var(--bad)}.card.warn b{color:var(--warn)}
+.viz{border:1px solid var(--rule);border-radius:10px;padding:.6rem;background:#fff}
+.viz h5{font-size:13.5px;margin:0 0 .3rem .2rem}
+.viz svg{width:100%;height:auto;display:block}
+.talk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:1rem 0}
+.talk div{display:flex;gap:.55rem;align-items:flex-start;font-size:14px;background:var(--soft);border-radius:10px;padding:.5rem .7rem}
+.talk img{width:44px;height:44px;border-radius:8px;border:1px solid var(--rule);background:#fff;image-rendering:pixelated;flex-shrink:0}
+.missions{border:2px solid var(--text);border-radius:12px;padding:.9rem 1rem;margin:1rem 0}
+.missions h4{font-size:15px;margin-bottom:.3rem}
+.missions li{list-style:none;font-size:14.5px;margin:.35rem 0;padding-left:1.7rem;position:relative}
+.missions li::before{content:'○';position:absolute;left:0;color:var(--muted);font-weight:700}
+.missions li.pass::before{content:'✔';color:var(--ok)}
+.missions li.pass{color:var(--ok)}
+.back{font-size:14px;margin:.6rem 0 1.4rem}
+.wrapup{border:2px solid var(--doc);border-radius:12px;padding:1rem 1.1rem;background:#faf8ff;margin:2rem 0}
+footer{border-top:1px solid var(--rule);padding:1.6rem 0 3rem;font-size:13.5px;color:var(--muted);margin-top:1.5rem}
+@media (max-width:760px){.grid2,.talk{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><!-- lab-kg:head -->
+<meta name="citation_title" content="Oxirgi bob · amaliy mashgʻulot xonasi — imtihon xavfsizligi boshqaruv xonasi | AI xulosa toʻsigʻi boʻyicha bahs">
+<meta name="dc.title" content="Oxirgi bob · amaliy mashgʻulot xonasi — imtihon xavfsizligi boshqaruv xonasi | AI xulosa toʻsigʻi boʻyicha bahs">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="AI inferensiyasini toʻsish yaxshimi? — AI inferensiya toʻsigʻi boʻyicha munozara | Meva pashshasi laboratoriyasi">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<div class="wrap">
+<header>
+  <a href="../index.html">← Asosiy matnga: AI xulosasini toʻsadigan narsa yomonmi?</a>
+  <h1>Oxirgi bob · amaliy mashgʻulot xonasi — imtihon xavfsizligi boshqaruv xonasi</h1>
+  <p class="lead">Bahsda koʻrilgan toʻsiqlarni oʻzingiz boshqarib koʻring. Yashil qutilar oʻzgartirilmaydigan muhit, koʻk qutilar siz qaror qiladigan joy. Vazifa faqat sozlashdan keyin baholanadi.</p>
+</header>
+<nav class="tabs" id="tabs"><a href="#exam" data-t="exam">① Imtihon xonasi: toʻsiq byudjeti</a><a href="#edge" data-t="edge">② Rasm AI: chegarani surish</a><a href="#gate" data-t="gate">③ Moliya kirishi: filtr chegarasi</a></nav>
+
+<!-- 장면 1 -->
+<section class="scene" id="s-exam">
+  <div class="situ"><b>Vaziyat.</b> Siz imtihon tashkilotining xavfsizlik mas'ulisiz. Byudjet 6. Chop etilgan yamoq (2), har bir test varagʻiga yamoqni almashtirish (2), imtihon eslatmasi (1), tarmoq darvozasi (5) dan tanlab, talabalar foydalanishi mumkin boʻlgan AI yoʻllarida javoblarning sizib chiqish ehtimolini pasaytiring. Toʻsiq foizi 4-bobdagi oʻquv taxminidir.</div>
+  <div class="grid2">
+    <div class="ctl env"><h4>Muhit (bozor sharoiti)</h4>
+      <label>Ochiq AI (oʻz qurilmangizda) ishlatish ulushi <input type="range" id="x-l" min="0" max="80" step="5" value="20"><output id="x-l-o">20%</output></label>
+      <label>Shifrlangan aloqa ilovalari ulushi <input type="range" id="x-e" min="0" max="50" step="5" value="10"><output id="x-e-o">10%</output></label>
+      <label><input type="checkbox" id="x-crop"> Hujumchi qoplaydi yoki kesib oladi</label>
+      <p style="font-size:12.5px;color:var(--muted)">Qolganlari tijorat ilovalari, yarmida imtihon siyosati bor deb hisoblaymiz.</p>
+    </div>
+    <div class="ctl dec"><h4>Sizning qaroringiz (byudjet 6)</h4>
+      <label><input type="checkbox" id="x-patch"> Chop etilgan yamoq (2)</label>
+      <label><input type="checkbox" id="x-rot"> Har test varagʻiga yamoqni almashtirish (2, yamoq boʻlsa ta'sir qiladi)</label>
+      <label><input type="checkbox" id="x-notice"> Imtihon eslatmasi (1)</label>
+      <label><input type="checkbox" id="x-gate"> Tarmoq darvozasi (5)</label>
+    </div>
+  </div>
+  <div class="cards"><div class="card" id="xc1"><span>Ogʻirlashtirilgan oʻrtacha sizish</span><b>-</b></div><div class="card" id="xc2"><span>Eng zaif yoʻl</span><b>-</b></div><div class="card" id="xc3"><span>Sarflangan byudjet</span><b>-</b></div><div class="card" id="xc4"><span>Byudjet ichidagi eng yaxshidan farq</span><b>-</b></div></div>
+  <div class="grid2"><div class="viz"><h5>Yoʻlga koʻra sizish ehtimoli</h5><svg id="xg1" viewBox="0 0 460 230"></svg></div><div class="viz"><h5>Barcha kombinatsiyalar: byudjet va ogʻirlashtirilgan sizish (● siz tanlagan, ★ byudjet ichidagi eng yaxshi)</h5><svg id="xg2" viewBox="0 0 460 230"></svg></div></div>
+  <div class="talk" id="xt"></div>
+  <div class="missions"><h4>Vazifa</h4><ul id="xm"><li data-m="1">Byudjet 6 ichida ogʻirlashtirilgan oʻrtacha sizishni eng past qiladigan kombinatsiyani toping (eng yaxshidan 0.5 foiz punktdan kam farq)</li><li data-m="2">Tuzoqni kuzating: kesib olishni yoqing va shu kombinatsiyada sizish oshishini tekshiring</li><li data-m="3">Sharoitni oʻzgartiring: ochiq AI ulushini 50% dan oshiring va eng yaxshi kombinatsiyani qayta toping</li></ul></div>
+  <p class="back">Qayerda oʻrganilganini eslang: <a href="../index.html#ch4">4-bob imtihon xonasi namoyishi</a> · <a href="../index.html#ch3">3-bob in'yeksiya</a></p>
+</section>
+
+<!-- 장면 2 -->
+<section class="scene" id="s-edge">
+  <div class="situ"><b>Vaziyat.</b> Rasmni oʻqiydigan uchta AI (A·B·C) bor. Rasm x = (2, 1) ni chegara orqali surib, qarorni oʻzgartirish uchun qanchalik surish kerak? Surish miqdori ε qancha katta boʻlsa, odam shuncha sezadi. Bu 2-bobdagi modelga oʻxshaydi.</div>
+  <div class="grid2">
+    <div class="ctl env"><h4>Muhit</h4>
+      <label>Nishon AI <select id="y-t"><option value="A">AI-A</option><option value="B">AI-B</option><option value="C">AI-C</option></select></label>
+      <p style="font-size:13px">A: 2x₁ + x₂ − 3 · B: x₁ + 2x₂ − 2.5 · C: 2x₁ − 2x₂ − 1 (ball &gt; 0 boʻlsa ③)</p>
+    </div>
+    <div class="ctl dec"><h4>Sizning qaroringiz</h4>
+      <label>Qismlar moslangan nishon <select id="y-s"><option value="A">AI-A ga moslangan</option><option value="ens">A+C to‘plamiga moslangan</option></select></label>
+      <label>Surish miqdori ε <input type="range" id="y-e" min="0" max="2" step="0.01" value="0"><output id="y-e-o">0.00</output></label>
+    </div>
+  </div>
+  <div class="cards"><div class="card" id="yc1"><span>Nishon AI bali</span><b>-</b></div><div class="card" id="yc2"><span>Agʻdarilgan AI</span><b>-</b></div><div class="card" id="yc3"><span>Kerakli minimal ε</span><b>-</b></div><div class="card" id="yc4"><span>Sezilish darajasi</span><b>-</b></div></div>
+  <div class="grid2"><div class="viz"><h5>Uchta AI bali (0 dan pastga tushsa ⑤ ga agʻdariladi)</h5><svg id="yg1" viewBox="0 0 460 230"></svg></div><div class="viz"><h5>ε ga koʻra nishon AI bali (● hozirgi)</h5><svg id="yg2" viewBox="0 0 460 230"></svg></div></div>
+  <div class="talk" id="yt"></div>
+  <div class="missions"><h4>Vazifa</h4><ul id="ym"><li data-m="1">A uchun moslangan qism bilan A ni agʻdaradigan eng kichik ε ni toping (±0.03)</li><li data-m="2">Tuzoqni kuzating: A uchun qism bilan C ni nishon qilib, ε ni 1.5 dan oshirsangiz ham agʻdarilmasligini tekshiring</li><li data-m="3">Sharoitni oʻzgartiring: birlashtirilgan qism bilan A va C ni birga agʻdaradigan eng kichik ε ni toping (±0.03)</li></ul></div>
+  <p class="back">Qayerda oʻrganilganini eslang: <a href="../index.html#ch2">2-bob qarshi misollar</a> · <a href="../index.html#ch1">1-bob Bayes</a></p>
+</section>
+
+<!-- 장면 3 -->
+<section class="scene" id="s-gate">
+  <div class="situ"><b>Vaziyat.</b> Moliyaviy firibgarlikni aniqlash AI kirishiga KS statistik filtr qoʻyiladi. Qarshi tranzaksiyalar aralashgan toʻplamlar toʻsilishi, oddiy toʻplamlar oʻtishi kerak. Tutib qolinmagan hujum toʻplami zararini 10, oddiy toʻplamni notoʻgʻri toʻsish zararini 1 deb olamiz (misol qiymatlari).</div>
+  <div class="grid2">
+    <div class="ctl env"><h4>Muhit</h4>
+      <label>Aralashgan qarama-qarshi nisbat <input type="range" id="z-mix" min="0.01" max="0.2" step="0.001" value="0.081"><output id="z-mix-o">8.1%</output></label>
+      <label>Hujum kuchi <input type="range" id="z-sh" min="1" max="4" step="0.5" value="3"><output id="z-sh-o">3.0</output></label>
+    </div>
+    <div class="ctl dec"><h4>Sizning qaroringiz</h4>
+      <label>Ahamiyatlilik darajasi (chegara) <select id="z-a"><option value="1.628">1% (qattiq oʻtkazadi)</option><option value="1.358" selected>5%</option><option value="1.224">10% (oson toʻsadi)</option></select></label>
+      <label>To'plam hajmi <input type="range" id="z-n" min="200" max="4000" step="200" value="400"><output id="z-n-o">400</output></label>
+    </div>
+  </div>
+  <div class="cards"><div class="card" id="zc1"><span>Hujum toʻplamini toʻsish darajasi</span><b>-</b></div><div class="card" id="zc2"><span>Oddiy toʻplamni notoʻgʻri toʻsish darajasi</span><b>-</b></div><div class="card" id="zc3"><span>Umumiy zarar (100+100 toʻplam)</span><b>-</b></div><div class="card" id="zc4"><span>Asosiy qiymat</span><b>-</b></div></div>
+  <div class="grid2"><div class="viz"><h5>Toʻsish va notoʻgʻri toʻsish darajasi</h5><svg id="zg1" viewBox="0 0 460 230"></svg></div><div class="viz"><h5>Toʻplam hajmiga koʻra toʻsish darajasi (● hozirgi)</h5><svg id="zg2" viewBox="0 0 460 230"></svg></div></div>
+  <div class="talk" id="zt"></div>
+  <div class="missions"><h4>Vazifa</h4><ul id="zm"><li data-m="1">Toʻsish darajasini 90% dan yuqori, notoʻgʻri toʻsishni 6% dan past qiling</li><li data-m="2">Tuzoqni kuzating: aralash ulushini 2% dan pastga tushirib, toʻsish 30% dan pastga tushishini tekshiring (kichik tushish)</li><li data-m="3">Sharoitni oʻzgartiring: hujum kuchi 2.0 dan past boʻlganda ham toʻsish 90% dan yuqori boʻlsin</li></ul></div>
+  <p class="back">Qayerda oʻrganilganini eslang: <a href="../index.html#ch5">5-bob himoya sifatida</a></p>
+</section>
+
+<div class="wrapup"><b>Uch sahna birgalikda savol beradi.</b> Toʻsiq har doim xarajat (byudjet, sezilish, notoʻgʻri toʻsilgan oddiy foydalanuvchi) evaziga olinadi. Eng zaif yoʻl qayerda ekanini va hujumchi qanday chetlab oʻtishini (kesib olish, boshqa AI, asta-sekin aralashtirish) koʻrmasangiz, oʻrtacha raqamlarga aldanasiz. Modeldagi toʻsish va zarar oʻquv misollari boʻlib, haqiqiy imtihon yoki moliya xavfsizligi boʻyicha tavsiya emas.</div>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifada uchragan tushuncha, usul, biologik mosliklar, da'vo va ochiq savollar bir joyga yig'ildi. Qidiring, bandni bosib qo'shnilik aloqalarini ko'ring, "Tushuntirishga o'tish" orqali asl matnga qaytasiz.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl qilib yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), bir nechta sahifani birlashtirish (kg.json) uchun ishlatiladi.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "practice/index", "nodes": [{"id": "lab:method/patch-printing", "type": "Method", "label": {"ko": "패치 인쇄", "en": "patch-printing", "uz": "Patch bosish"}, "page": "practice/index", "anchor": "#x-patch", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm", "crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "시험지에 AI의 추론을 방해하는 패치를 인쇄해 AI 경로로 정답이 새어 나갈 확률을 낮춘다.", "uz": "Imtihon varagʻiga AI mulohazasiga xalaqit beradigan patch bosib chiqariladi va AI orqali javob sizib chiqish ehtimoli kamaytiriladi."}}, {"id": "lab:method/patch-rotation", "type": "Method", "label": {"ko": "시험지마다 패치 바꾸기", "en": "patch-rotation", "uz": "Har bir varaqda patchni almashtirish"}, "page": "practice/index", "anchor": "#x-rot", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm", "crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "시험지마다 패치를 바꿔 한 가지 패치에 맞춘 우회를 어렵게 하며, 패치가 있어야 효과가 있다.", "uz": "Har bir varaqda patch almashtirilsa, bitta patchga moslangan aylanib oʻtish qiyinlashadi; bunda patch boʻlishi shart, shundagina taʼsir qiladi."}}, {"id": "lab:method/exam-notice", "type": "Method", "label": {"ko": "시험 안내문", "en": "exam-notice", "uz": "Imtihon eʼloni"}, "page": "practice/index", "anchor": "#x-notice", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm", "crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "시험 안내문으로 AI 앱의 시험 정책이 작동하도록 유도해 유출 확률을 줄인다.", "uz": "Imtihon eʼloni AI ilovasining imtihon siyosatini ishga tushirishga undab, sizib chiqish ehtimolini kamaytiradi."}}, {"id": "lab:method/network-gate", "type": "Method", "label": {"ko": "네트워크 관문", "en": "network-gate", "uz": "Tarmoq darvozasi"}, "page": "practice/index", "anchor": "#x-gate", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "예산 5가 드는 네트워크 관문으로 수험생이 쓰는 AI 경로를 차단해 정답 유출을 막는다.", "uz": "Byudjeti 5 boʻlgan tarmoq darvozasi imtihon topshiruvchilar foydalanadigan AI yoʻlini toʻsib, javob sizib chiqishining oldini oladi."}}, {"id": "lab:concept/budget-constrained-optimum", "type": "Concept", "label": {"ko": "예산 제약 하의 최적 조합", "en": "budget-constrained-optimum", "uz": "Byudjet cheklovi ostidagi optimal kombinatsiya"}, "page": "practice/index", "anchor": "#s-exam", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "예산 6 안에서 방어 수단을 조합해 가중 평균 유출이 가장 낮은 선택을 찾는다.", "uz": "6 byudjet doirasida himoya vositalarini birlashtirib, vaznli oʻrtacha sizib chiqishi eng past boʻlgan tanlovni topadi."}}, {"id": "lab:concept/weighted-average-leak", "type": "Metric", "label": {"ko": "가중 평균 유출", "en": "weighted-average-leak", "uz": "Vaznli oʻrtacha sizib chiqish"}, "page": "practice/index", "anchor": "#xm", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "경로별 유출 확률을 해당 경로를 쓰는 수험생 비율로 가중해 평균한 값이다.", "uz": "Har bir yoʻl boʻyicha sizib chiqish ehtimoli shu yoʻldan foydalanuvchi imtihon topshiruvchilar ulushiga vaznlab oʻrtalashtirilgan qiymat."}}, {"id": "lab:concept/weakest-path", "type": "Concept", "label": {"ko": "가장 약한 경로", "en": "weakest-path", "uz": "Eng zaif yoʻl"}, "page": "practice/index", "anchor": "#x-l", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "방어를 조합해도 유출 확률이 가장 높게 남는 경로로, 공격자가 노리는 곳이다.", "uz": "Himoyalar birlashtirilganda ham sizib chiqish ehtimoli eng yuqori qoladigan yoʻl; hujumchi aynan shu yerni nishonga oladi."}}, {"id": "lab:concept/cropped-photo-evasion", "type": "Limitation", "label": {"ko": "가리거나 잘라 찍기", "en": "cropped-photo-evasion", "uz": "Yopib yoki qirqib suratga olish"}, "page": "practice/index", "anchor": "#x-crop", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["crime", "llm"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "공격자가 패치를 가리거나 잘라 찍으면 같은 방어 조합에서도 유출이 늘어난다.", "uz": "Hujumchi patchni yopib yoki qirqib suratga olsa, bir xil himoya kombinatsiyasida ham sizib chiqish koʻpayadi."}}, {"id": "lab:concept/adversarial-example", "type": "Concept", "label": {"ko": "적대적 예제", "en": "adversarial-example", "uz": "Qarama-qarshi misol"}, "page": "practice/index", "anchor": "#s-edge", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "사람 눈에는 거의 티 나지 않게 입력을 조금 밀어 AI의 판단을 바꾸는 입력이다.", "uz": "Kirishni odam koʻziga deyarli sezilmaydigan darajada ozgina itarib, AI qarorini oʻzgartiradigan kirish."}}, {"id": "lab:concept/decision-boundary-push", "type": "Concept", "label": {"ko": "경계 너머로 밀기", "en": "decision-boundary-push", "uz": "Chegaradan narigi tomonga itarish"}, "page": "practice/index", "anchor": "#y-s", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "입력을 경계 너머로 얼마나 밀어야 판단이 뒤집히는지가 공격에 필요한 최소 미는 양이다.", "uz": "Kirishni chegaradan nariga qanchalik itarganda qaror teskarisiga oʻzgarishi hujum uchun zarur boʻlgan eng kichik itarish miqdoridir."}}, {"id": "lab:concept/perturbation-size", "type": "Metric", "label": {"ko": "미는 양 ε", "en": "perturbation-epsilon", "uz": "Surish miqdori ε"}, "page": "practice/index", "anchor": "#y-e", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "입력을 미는 양 ε이 클수록 판단은 더 쉽게 뒤집히지만 사람 눈에 더 잘 띈다.", "uz": "Kirishni itarish miqdori ε qancha katta boʻlsa, qaror shuncha oson teskari boʻladi, lekin odam koʻziga ham shuncha yaqqol koʻrinadi."}}, {"id": "lab:concept/adversarial-transferability", "type": "Limitation", "label": {"ko": "다른 AI에 대한 전이 한계", "en": "adversarial-transferability", "uz": "Boshqa AI ga oʻtkazishdagi cheklov"}, "page": "practice/index", "anchor": "#y-t", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "한 AI에 맞춘 조각은 다른 AI를 잘 뒤집지 못해, ε을 키워도 실패할 수 있다.", "uz": "Bir AI ga moslangan boʻlak boshqa AI ni yaxshi aldamaydi, shuning uchun ε ni oshirsak ham muvaffaqiyatsizlik boʻlishi mumkin."}}, {"id": "lab:method/ks-statistical-filter", "type": "Method", "label": {"ko": "KS 통계 필터", "en": "ks-statistical-filter", "uz": "KS statistik filtri"}, "page": "practice/index", "anchor": "#s-gate", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm", "crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "입구에서 거래 묶음의 분포를 통계적으로 검사해 적대적 거래가 섞인 묶음을 막는 필터이다.", "uz": "Kirish eshigida savdolar toʻplamining taqsimotini statistik tekshirib, ichiga raqib savdolari aralashgan toʻplamni toʻsadigan filtr."}}, {"id": "lab:concept/detection-vs-false-block", "type": "Concept", "label": {"ko": "차단율과 오차단율의 교환", "en": "detection-vs-false-block", "uz": "Toʻsish va xato toʻsish oʻrtasidagi almashinuv"}, "page": "practice/index", "anchor": "#z-a", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm", "crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "유의수준을 엄격하게 하면 정상 묶음은 잘 통과하지만 공격 묶음을 놓치는 손해가 커진다.", "uz": "Maʼnodorlik darajasini qattiqroq qilsak, normal toʻplamlar yaxshi oʻtadi, lekin hujum toʻplamlarini oʻtkazib yuborish zarari ortadi."}}, {"id": "lab:limitation/small-drop", "type": "Limitation", "label": {"ko": "스몰 드롭", "en": "small-drop", "uz": "Kichik tomchi"}, "page": "practice/index", "anchor": "#z-sh", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm", "crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "섞인 적대적 비율이 아주 낮아지면 묶음 단위 필터의 차단율이 급격히 떨어진다.", "uz": "Aralashgan raqib ulushi juda pasayib ketsa, toʻplam darajasidagi filtrning toʻsish darajasi keskin tushib ketadi."}}, {"id": "lab:topic/adaptive-evasion", "type": "Topic", "label": {"ko": "적응형 탐지 회피", "en": "Adaptive evasion", "uz": "Moslashuvchan aniqlashdan qochish"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/crime-anomaly-detection", "type": "Topic", "label": {"ko": "범죄 이상 탐지", "en": "Anomaly detection for crime", "uz": "Jinoyatchilikdagi anomaliyalarni aniqlash"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/incentive-design", "type": "Topic", "label": {"ko": "인센티브·디스인센티브 설계", "en": "Incentive design", "uz": "Rag‘bat va to‘siqlarni loyihalash"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/jailbreak-defense", "type": "Topic", "label": {"ko": "탈옥과 방어", "en": "Jailbreaks and defenses", "uz": "Jailbreak va himoya"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/layered-defense", "type": "Topic", "label": {"ko": "다층 방어", "en": "Layered defense", "uz": "Koʻp qatlamli himoya"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/reasoning-limits", "type": "Topic", "label": {"ko": "추론의 한계", "en": "Limits of LLM reasoning", "uz": "Mulohazaning chegaralari"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}], "edges": [{"s": "lab:method/patch-printing", "p": "lab:broader", "o": "lab:topic/layered-defense", "anchor": "#x-patch", "confidence": "low"}, {"s": "lab:method/patch-rotation", "p": "lab:broader", "o": "lab:topic/layered-defense", "anchor": "#x-rot", "confidence": "low"}, {"s": "lab:method/exam-notice", "p": "lab:broader", "o": "lab:topic/layered-defense", "anchor": "#x-notice", "confidence": "low"}, {"s": "lab:method/network-gate", "p": "lab:broader", "o": "lab:topic/layered-defense", "anchor": "#x-gate", "confidence": "low"}, {"s": "lab:concept/budget-constrained-optimum", "p": "lab:broader", "o": "lab:topic/incentive-design", "anchor": "#s-exam", "confidence": "low"}, {"s": "lab:concept/weighted-average-leak", "p": "lab:broader", "o": "lab:topic/layered-defense", "anchor": "#xm", "confidence": "low"}, {"s": "lab:concept/weakest-path", "p": "lab:broader", "o": "lab:topic/layered-defense", "anchor": "#x-l", "confidence": "low"}, {"s": "lab:concept/cropped-photo-evasion", "p": "lab:broader", "o": "lab:topic/adaptive-evasion", "anchor": "#x-crop", "confidence": "low"}, {"s": "lab:concept/adversarial-example", "p": "lab:broader", "o": "lab:topic/jailbreak-defense", "anchor": "#s-edge", "confidence": "low"}, {"s": "lab:concept/decision-boundary-push", "p": "lab:broader", "o": "lab:topic/jailbreak-defense", "anchor": "#y-s", "confidence": "low"}, {"s": "lab:concept/perturbation-size", "p": "lab:broader", "o": "lab:topic/jailbreak-defense", "anchor": "#y-e", "confidence": "low"}, {"s": "lab:concept/adversarial-transferability", "p": "lab:broader", "o": "lab:topic/reasoning-limits", "anchor": "#y-t", "confidence": "low"}, {"s": "lab:method/ks-statistical-filter", "p": "lab:broader", "o": "lab:topic/crime-anomaly-detection", "anchor": "#s-gate", "confidence": "low"}, {"s": "lab:concept/detection-vs-false-block", "p": "lab:broader", "o": "lab:topic/crime-anomaly-detection", "anchor": "#z-a", "confidence": "low"}, {"s": "lab:limitation/small-drop", "p": "lab:broader", "o": "lab:topic/crime-anomaly-detection", "anchor": "#z-sh", "confidence": "low"}, {"s": "lab:method/patch-rotation", "p": "lab:prerequisiteOf", "o": "lab:method/patch-printing", "anchor": "#x-rot", "confidence": "low"}, {"s": "lab:method/patch-printing", "p": "lab:hasLimitation", "o": "lab:concept/cropped-photo-evasion", "anchor": "#x-patch", "confidence": "low"}, {"s": "lab:concept/weighted-average-leak", "p": "lab:measuredBy", "o": "lab:concept/budget-constrained-optimum", "anchor": "#xm", "confidence": "low"}, {"s": "lab:concept/perturbation-size", "p": "lab:partOf", "o": "lab:concept/decision-boundary-push", "anchor": "#y-e", "confidence": "low"}, {"s": "lab:concept/adversarial-example", "p": "lab:hasLimitation", "o": "lab:concept/adversarial-transferability", "anchor": "#s-edge", "confidence": "low"}, {"s": "lab:method/ks-statistical-filter", "p": "lab:addressedBy", "o": "lab:concept/adversarial-example", "anchor": "#s-gate", "confidence": "low"}, {"s": "lab:limitation/small-drop", "p": "lab:hasLimitation", "o": "lab:method/ks-statistical-filter", "anchor": "#z-sh", "confidence": "low"}, {"s": "lab:concept/detection-vs-false-block", "p": "lab:appliesIn", "o": "lab:method/ks-statistical-filter", "anchor": "#z-a", "confidence": "low"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"마지막 장 · 실전 연습장 — 시험 보안 운영실 | AI 추론 장벽 토론","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"AI의 추론을 방해하는 것은 나쁜가? — AI 추론 장벽 찬반 토론 | 초파리 연구실","schema:about":[{"@id":"lab:method/patch-printing"},{"@id":"lab:method/patch-rotation"},{"@id":"lab:method/exam-notice"},{"@id":"lab:method/network-gate"},{"@id":"lab:concept/budget-constrained-optimum"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:method/patch-printing","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"패치 인쇄","@language":"ko"},{"@value":"patch-printing","@language":"en"}],"skos:definition":[{"@value":"시험지에 AI의 추론을 방해하는 패치를 인쇄해 AI 경로로 정답이 새어 나갈 확률을 낮춘다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#x-patch","lab:broader":[{"@id":"lab:topic/layered-defense"}],"skos:broader":[{"@id":"lab:topic/layered-defense"}],"lab:hasLimitation":[{"@id":"lab:concept/cropped-photo-evasion"}]},{"@id":"lab:method/patch-rotation","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"시험지마다 패치 바꾸기","@language":"ko"},{"@value":"patch-rotation","@language":"en"}],"skos:definition":[{"@value":"시험지마다 패치를 바꿔 한 가지 패치에 맞춘 우회를 어렵게 하며, 패치가 있어야 효과가 있다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#x-rot","lab:broader":[{"@id":"lab:topic/layered-defense"}],"skos:broader":[{"@id":"lab:topic/layered-defense"}],"lab:prerequisiteOf":[{"@id":"lab:method/patch-printing"}]},{"@id":"lab:method/exam-notice","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"시험 안내문","@language":"ko"},{"@value":"exam-notice","@language":"en"}],"skos:definition":[{"@value":"시험 안내문으로 AI 앱의 시험 정책이 작동하도록 유도해 유출 확률을 줄인다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#x-notice","lab:broader":[{"@id":"lab:topic/layered-defense"}],"skos:broader":[{"@id":"lab:topic/layered-defense"}]},{"@id":"lab:method/network-gate","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"네트워크 관문","@language":"ko"},{"@value":"network-gate","@language":"en"}],"skos:definition":[{"@value":"예산 5가 드는 네트워크 관문으로 수험생이 쓰는 AI 경로를 차단해 정답 유출을 막는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#x-gate","lab:broader":[{"@id":"lab:topic/layered-defense"}],"skos:broader":[{"@id":"lab:topic/layered-defense"}]},{"@id":"lab:concept/budget-constrained-optimum","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"예산 제약 하의 최적 조합","@language":"ko"},{"@value":"budget-constrained-optimum","@language":"en"}],"skos:definition":[{"@value":"예산 6 안에서 방어 수단을 조합해 가중 평균 유출이 가장 낮은 선택을 찾는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#s-exam","lab:broader":[{"@id":"lab:topic/incentive-design"}],"skos:broader":[{"@id":"lab:topic/incentive-design"}]},{"@id":"lab:concept/weighted-average-leak","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"가중 평균 유출","@language":"ko"},{"@value":"weighted-average-leak","@language":"en"}],"skos:definition":[{"@value":"경로별 유출 확률을 해당 경로를 쓰는 수험생 비율로 가중해 평균한 값이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#xm","lab:broader":[{"@id":"lab:topic/layered-defense"}],"skos:broader":[{"@id":"lab:topic/layered-defense"}],"lab:measuredBy":[{"@id":"lab:concept/budget-constrained-optimum"}]},{"@id":"lab:concept/weakest-path","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가장 약한 경로","@language":"ko"},{"@value":"weakest-path","@language":"en"}],"skos:definition":[{"@value":"방어를 조합해도 유출 확률이 가장 높게 남는 경로로, 공격자가 노리는 곳이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#x-l","lab:broader":[{"@id":"lab:topic/layered-defense"}],"skos:broader":[{"@id":"lab:topic/layered-defense"}]},{"@id":"lab:concept/cropped-photo-evasion","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"가리거나 잘라 찍기","@language":"ko"},{"@value":"cropped-photo-evasion","@language":"en"}],"skos:definition":[{"@value":"공격자가 패치를 가리거나 잘라 찍으면 같은 방어 조합에서도 유출이 늘어난다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#x-crop","lab:broader":[{"@id":"lab:topic/adaptive-evasion"}],"skos:broader":[{"@id":"lab:topic/adaptive-evasion"}]},{"@id":"lab:concept/adversarial-example","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"적대적 예제","@language":"ko"},{"@value":"adversarial-example","@language":"en"}],"skos:definition":[{"@value":"사람 눈에는 거의 티 나지 않게 입력을 조금 밀어 AI의 판단을 바꾸는 입력이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#s-edge","lab:broader":[{"@id":"lab:topic/jailbreak-defense"}],"skos:broader":[{"@id":"lab:topic/jailbreak-defense"}],"lab:hasLimitation":[{"@id":"lab:concept/adversarial-transferability"}]},{"@id":"lab:concept/decision-boundary-push","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"경계 너머로 밀기","@language":"ko"},{"@value":"decision-boundary-push","@language":"en"}],"skos:definition":[{"@value":"입력을 경계 너머로 얼마나 밀어야 판단이 뒤집히는지가 공격에 필요한 최소 미는 양이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#y-s","lab:broader":[{"@id":"lab:topic/jailbreak-defense"}],"skos:broader":[{"@id":"lab:topic/jailbreak-defense"}]},{"@id":"lab:concept/perturbation-size","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"미는 양 ε","@language":"ko"},{"@value":"perturbation-epsilon","@language":"en"}],"skos:definition":[{"@value":"입력을 미는 양 ε이 클수록 판단은 더 쉽게 뒤집히지만 사람 눈에 더 잘 띈다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#y-e","lab:broader":[{"@id":"lab:topic/jailbreak-defense"}],"skos:broader":[{"@id":"lab:topic/jailbreak-defense"}],"lab:partOf":[{"@id":"lab:concept/decision-boundary-push"}]},{"@id":"lab:concept/adversarial-transferability","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"다른 AI에 대한 전이 한계","@language":"ko"},{"@value":"adversarial-transferability","@language":"en"}],"skos:definition":[{"@value":"한 AI에 맞춘 조각은 다른 AI를 잘 뒤집지 못해, ε을 키워도 실패할 수 있다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#y-t","lab:broader":[{"@id":"lab:topic/reasoning-limits"}],"skos:broader":[{"@id":"lab:topic/reasoning-limits"}]},{"@id":"lab:method/ks-statistical-filter","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"KS 통계 필터","@language":"ko"},{"@value":"ks-statistical-filter","@language":"en"}],"skos:definition":[{"@value":"입구에서 거래 묶음의 분포를 통계적으로 검사해 적대적 거래가 섞인 묶음을 막는 필터이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#s-gate","lab:broader":[{"@id":"lab:topic/crime-anomaly-detection"}],"skos:broader":[{"@id":"lab:topic/crime-anomaly-detection"}],"lab:addressedBy":[{"@id":"lab:concept/adversarial-example"}]},{"@id":"lab:concept/detection-vs-false-block","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"차단율과 오차단율의 교환","@language":"ko"},{"@value":"detection-vs-false-block","@language":"en"}],"skos:definition":[{"@value":"유의수준을 엄격하게 하면 정상 묶음은 잘 통과하지만 공격 묶음을 놓치는 손해가 커진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#z-a","lab:broader":[{"@id":"lab:topic/crime-anomaly-detection"}],"skos:broader":[{"@id":"lab:topic/crime-anomaly-detection"}],"lab:appliesIn":[{"@id":"lab:method/ks-statistical-filter"}]},{"@id":"lab:limitation/small-drop","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"스몰 드롭","@language":"ko"},{"@value":"small-drop","@language":"en"}],"skos:definition":[{"@value":"섞인 적대적 비율이 아주 낮아지면 묶음 단위 필터의 차단율이 급격히 떨어진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#z-sh","lab:broader":[{"@id":"lab:topic/crime-anomaly-detection"}],"skos:broader":[{"@id":"lab:topic/crime-anomaly-detection"}],"lab:hasLimitation":[{"@id":"lab:method/ks-statistical-filter"}]},{"@id":"lab:topic/adaptive-evasion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"적응형 탐지 회피","@language":"ko"},{"@value":"Adaptive evasion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/crime-anomaly-detection","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"범죄 이상 탐지","@language":"ko"},{"@value":"Anomaly detection for crime","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/incentive-design","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"인센티브·디스인센티브 설계","@language":"ko"},{"@value":"Incentive design","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/jailbreak-defense","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"탈옥과 방어","@language":"ko"},{"@value":"Jailbreaks and defenses","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/layered-defense","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"다층 방어","@language":"ko"},{"@value":"Layered defense","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/reasoning-limits","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"추론의 한계","@language":"ko"},{"@value":"Limits of LLM reasoning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Oxirgi bob · amaliy mashgʻulot xonasi — imtihon xavfsizligi boshqaruv xonasi | AI xulosa toʻsigʻi boʻyicha bahs", "number": "01", "series": "AI inferensiyasini toʻsish yaxshimi? — AI inferensiya toʻsigʻi boʻyicha munozara | Meva pashshasi laboratoriyasi", "date": "2026-11-29", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/patch-printing", "lab:method/patch-rotation", "lab:method/exam-notice", "lab:method/network-gate", "lab:concept/budget-constrained-optimum"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/defense_for_ai_lab/practice/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). AI mulohazasiga xalaqit berish yomonmi? — AI mulohaza toʻsigʻi boʻyicha tarafdor va qarshi munozara | Meva pashshasi laboratoriyasi.", "title_ko": "마지막 장 · 실전 연습장 — 시험 보안 운영실 | AI 추론 장벽 토론", "series_ko": "AI의 추론을 방해하는 것은 나쁜가? — AI 추론 장벽 찬반 토론 | 초파리 연구실", "suggestedCitation_ko": "안상선 (2026). AI의 추론을 방해하는 것은 나쁜가? — AI 추론 장벽 찬반 토론 | 초파리 연구실.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>Muallif · Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">tanishtiruv</a>) · M-Robo kompaniyasi rahbari</footer>
+</div>
+<script>
+(function(){'use strict';
+var $=function(i){return document.getElementById(i)};var CH='../assets/chars/';
+function pct(v,d){return (v*100).toFixed(d==null?1:d)+'%'}
+function card(id,v,c){var e=$(id);e.querySelector('b').textContent=v;e.className='card'+(c?' '+c:'')}
+function talk(id,L){$(id).innerHTML=L.map(function(l){return '<div><img src="'+CH+l[0]+'/E'+l[1]+'.webp" alt=""><span><b>'+l[2]+':</b> '+l[3]+'</span></div>'}).join('')}
+function pass(id,m,ok){if(ok)$(id).querySelector('[data-m="'+m+'"]').classList.add('pass')}
+function bars(svg,items,max){var h='',n=items.length,bh=Math.min(34,190/n-8);items.forEach(function(it,i){var y=14+i*(200/n),w=(300)*Math.max(0,it[1])/max;
+  h+='<text x="128" y="'+(y+bh/2+4)+'" text-anchor="end" font-size="12" fill="#1f2330">'+it[0]+'</text><rect x="136" y="'+y+'" width="300" height="'+bh+'" fill="#f6f7fb"/><rect x="136" y="'+y+'" width="'+w+'" height="'+bh+'" fill="'+it[2]+'"/><text x="'+(140+w)+'" y="'+(y+bh/2+4)+'" font-size="12" font-weight="700">'+it[3]+'</text>'});$(svg).innerHTML=h}
+function axes(xl,yl){return '<line x1="40" y1="200" x2="450" y2="200" stroke="#dfe3ec"/><line x1="40" y1="10" x2="40" y2="200" stroke="#dfe3ec"/><text x="450" y="222" font-size="11" text-anchor="end" fill="#5d6475">'+xl+'</text><text x="44" y="16" font-size="11" fill="#5d6475">'+yl+'</text>'}
+
+/* 탭: 주소 끝 #탭이름 */
+var touched={exam:false,edge:false,gate:false};
+function tab(t){if(!$('s-'+t))t='exam';document.querySelectorAll('.scene').forEach(function(s){s.classList.toggle('on',s.id==='s-'+t)});document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.t===t)})}
+window.addEventListener('hashchange',function(){tab(location.hash.slice(1))});tab(location.hash.slice(1)||'exam');
+
+/* ===== 장면 1 ===== */
+var ATK=[{k:'L',n:'Ochiq AI',p:0.70,pr:0.80,nt:0,g:0},{k:'CP',n:'Tijorat (siyosat bor)',p:0.30,pr:0.40,nt:0.95,g:0.80},{k:'CN',n:'Tijorat (siyosat yoʻq)',p:0.30,pr:0.40,nt:0,g:0.80},{k:'E',n:'Shifrlangan ilova',p:0.30,pr:0.40,nt:0,g:0}];
+var COST={patch:2,rot:2,notice:1,gate:5};
+function leak(a,o){var b=[];if(o.patch)b.push((o.rot?a.pr:a.p)*(o.crop?0.5:1));if(o.notice)b.push(a.nt*(o.crop?0.5:1));if(o.gate)b.push(a.g*(o.crop?0.7:1));return b.reduce(function(m,v){return m*(1-v)},1)}
+function shares(){var l=+$('x-l').value/100,e=+$('x-e').value/100,r=Math.max(0,1-l-e);return [l,r/2,r/2,e]}
+function evalX(o,sh){var v=ATK.map(function(a){return leak(a,o)}),w=v.reduce(function(s,x,i){return s+x*sh[i]},0);return {v:v,w:w}}
+function cost(o){return (o.patch?2:0)+(o.patch&&o.rot?2:0)+(o.rot&&!o.patch?2:0)+(o.notice?1:0)+(o.gate?5:0)}
+function combos(crop){var out=[];for(var m=0;m<16;m++){var o={patch:!!(m&1),rot:!!(m&2),notice:!!(m&4),gate:!!(m&8),crop:crop};out.push(o)}return out}
+function best(sh,crop){var bb=null;combos(crop).forEach(function(o){if(cost(o)>6)return;var r=evalX(o,sh);if(!bb||r.w<bb.w-1e-12||(Math.abs(r.w-bb.w)<1e-12&&cost(o)<cost(bb.o)))bb={o:o,w:r.w}});return bb}
+var prevCropOff=null;
+function drawX(){
+  $('x-l-o').textContent=$('x-l').value+'%';$('x-e-o').textContent=$('x-e').value+'%';
+  var crop=$('x-crop').checked,o={patch:$('x-patch').checked,rot:$('x-rot').checked,notice:$('x-notice').checked,gate:$('x-gate').checked,crop:crop};
+  var sh=shares(),r=evalX(o,sh),c=cost(o),bb=best(sh,crop);
+  var wi=0;r.v.forEach(function(x,i){if(sh[i]>0&&(sh[wi]===0||x>r.v[wi]))wi=i});
+  card('xc1',pct(r.w),r.w>0.3?'bad':r.w>0.1?'warn':'good');card('xc2',ATK[wi].n+' '+pct(r.v[wi],0),r.v[wi]>0.3?'bad':'warn');
+  card('xc3',c+' / 6',c>6?'bad':'');var gap=r.w-bb.w;card('xc4',c>6?'Byudjet oshdi':(gap<=0.005?'Eng yaxshi!':'+'+(gap*100).toFixed(1)+'%p'),c>6?'bad':gap<=0.005?'good':'warn');
+  bars('xg1',ATK.map(function(a,i){return [a.n+' ('+Math.round(sh[i]*100)+'%)',r.v[i],r.v[i]>0.3?'#d23c3c':r.v[i]>0.05?'#c7860b':'#1d9b5f',pct(r.v[i],1)]}),1);
+  // 산점도
+  var h=axes('Byudjet →','Ogʻirlashtirilgan sizish'),mx=11;
+  h+='<line x1="'+(40+410*6/mx)+'" y1="10" x2="'+(40+410*6/mx)+'" y2="200" stroke="#d23c3c" stroke-dasharray="4 3"/><text x="'+(44+410*6/mx)+'" y="24" font-size="11" fill="#d23c3c">Byudjet 6</text>';
+  combos(crop).forEach(function(q){var e=evalX(q,sh),cx=40+410*cost(q)/mx,cy=200-190*e.w;h+='<circle cx="'+cx+'" cy="'+cy+'" r="4" fill="#aab0bf"/>'});
+  var bx=40+410*cost(bb.o)/mx,by=200-190*bb.w;h+='<text x="'+bx+'" y="'+(by+5)+'" text-anchor="middle" font-size="18" fill="#c7860b">★</text>';
+  h+='<circle cx="'+(40+410*c/mx)+'" cy="'+(200-190*r.w)+'" r="7" fill="none" stroke="#2f6fdb" stroke-width="3"/>';
+  for(var t=0;t<=10;t+=2)h+='<text x="'+(40+410*t/mx)+'" y="214" font-size="10" text-anchor="middle" fill="#5d6475">'+t+'</text>';
+  $('xg2').innerHTML=h;
+  var opt=c<=6&&gap<=0.005;
+  talk('xt',[['doctor',opt?'16':'09','Doktor',opt?'Byudjet ichida eng past kombinatsiya. Shunda ham eng zaif yoʻlni ('+ATK[wi].n+') tekshiring.':'Kombinatsiyani oʻzgartirib, ★ ga yaqinlashing. Faqat oʻrtachaga qaramang.'],
+    ['haru','07','Yordamchi','Ogʻirlashtirilgan oʻrtacha sizish '+pct(r.w)+', byudjet '+c+'sarflandi.'],
+    ['fruitfly','09','Pashsha',crop?'Kesib olishni yoqdim, yamoq va eslatma kuchini yarmiga yoʻqotdi.':(o.gate?'Darvoza qimmat, lekin ochiq AI va shifrlangan ilovaga yetmaydi. Bu qiymatga arziydimi?':'Kesib olishni yoqib koʻring. Bu raqam chidaydimi?')],
+    ['jupanbot',o.gate?'19':'12','Hisobchi bot',o.gate?'Darvoza eng qimmat, demak eng yaxshi-ku!':'Toʻsiq qancha koʻp boʻlsa, shuncha yaxshi!']]);
+  if(touched.exam){
+    pass('xm',1,opt&&!crop);
+    if(!crop)prevCropOff={key:JSON.stringify([o.patch,o.rot,o.notice,o.gate]),w:r.w};
+    else if(prevCropOff&&prevCropOff.key===JSON.stringify([o.patch,o.rot,o.notice,o.gate])&&r.w>prevCropOff.w+1e-9&&(o.patch||o.notice))pass('xm',2,true);
+    pass('xm',3,opt&&sh[0]>=0.5);
+  }
+}
+['x-l','x-e','x-crop','x-patch','x-rot','x-notice','x-gate'].forEach(function(id){$(id).addEventListener('input',function(){touched.exam=true;drawX()})});
+drawX();
+
+/* ===== 장면 2 ===== */
+var M={A:{w:[2,1],b:-3},B:{w:[1,2],b:-2.5},C:{w:[2,-2],b:-1}};
+function sg(v){return v>0?1:v<0?-1:0}
+function dir(s){var a=M.A.w.map(sg);if(s==='A')return a.map(function(v){return -v});var c=M.C.w.map(sg);return [sg(a[0]+c[0]),sg(a[1]+c[1])].map(function(v){return -v})}
+function sc(k,e,s){var d=dir(s),p=[2+e*d[0],1+e*d[1]];return M[k].w[0]*p[0]+M[k].w[1]*p[1]+M[k].b}
+function minEps(k,s){var d=dir(s),dd=M[k].w[0]*d[0]+M[k].w[1]*d[1],s0=sc(k,0,s);return dd<0?s0/(-dd):Infinity}
+function drawY(){
+  var t=$('y-t').value,s=$('y-s').value,e=+$('y-e').value;$('y-e-o').textContent=e.toFixed(2);
+  var v={A:sc('A',e,s),B:sc('B',e,s),C:sc('C',e,s)},me=minEps(t,s);
+  var fl=['A','B','C'].filter(function(k){return v[k]<=0});
+  card('yc1',v[t].toFixed(2),v[t]<=0?'good':'');card('yc2',fl.length?fl.join('·'):'Yoʻq','');card('yc3',isFinite(me)?me.toFixed(2):'Imkonsiz',isFinite(me)?'':'bad');
+  card('yc4',e<=0.3?'Deyarli ko\'rinmaydi':e<=0.7?'Oz':e<=1.1?'Ko\'zga tashlanadi':'Katta',e<=0.3?'good':e<=0.7?'warn':'bad');
+  var h='<line x1="40" y1="115" x2="450" y2="115" stroke="#1f2330"/>';['A','B','C'].forEach(function(k,i){var y=30+i*60,val=v[k],x0=245,w=Math.max(-200,Math.min(200,val*60));
+    h+='<text x="34" y="'+(y+18)+'" text-anchor="end" font-size="12">AI-'+k+'</text><rect x="'+(w<0?x0+w:x0)+'" y="'+y+'" width="'+Math.abs(w)+'" height="28" fill="'+(val>0?'#1d9b5f':'#d23c3c')+'"/><text x="'+(x0+w+(w<0?-4:4))+'" y="'+(y+18)+'" font-size="12" font-weight="700" text-anchor="'+(w<0?'end':'start')+'">'+val.toFixed(2)+'</text>'});
+  h+='<line x1="245" y1="20" x2="245" y2="210" stroke="#5d6475" stroke-dasharray="3 3"/><text x="249" y="222" font-size="10" fill="#5d6475">0 (chegara)</text>';$('yg1').innerHTML=h;
+  var g=axes('ε →','Ball'),y0=105;g+='<line x1="40" y1="'+y0+'" x2="450" y2="'+y0+'" stroke="#d23c3c" stroke-dasharray="4 3"/>';
+  var pts=[];for(var i=0;i<=40;i++){var ee=i*0.05;pts.push((40+410*ee/2)+','+(y0-40*sc(t,ee,s)))}g+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#2f6fdb" stroke-width="2.5"/>';
+  g+='<circle cx="'+(40+410*e/2)+'" cy="'+(y0-40*v[t])+'" r="6" fill="#e0662f"/>';for(var q=0;q<=2;q+=0.5)g+='<text x="'+(40+410*q/2)+'" y="214" font-size="10" text-anchor="middle" fill="#5d6475">'+q+'</text>';
+  $('yg2').innerHTML=g;
+  talk('yt',[['doctor',v[t]<=0?'10':'09','Doktor',v[t]<=0?'Agʻdarildi. Lekin odam koʻzi ham sezadimi?':'Nishon AI balli 0 dan pastga tushsagina qaror oʻzgaradi.'],['haru','07','Yordamchi','AI-'+t+' bali '+v[t].toFixed(2)+', minimal ε '+(isFinite(me)?me.toFixed(2):'Yoʻq')+'.'],
+    ['fruitfly',isFinite(me)?'09':'16','Pashsha',isFinite(me)?'Boshqa AI-chi? Bitta agʻdarish imtihon xonasida yetarli emas.':'Yoʻnalish chegaraga parallel boʻlsa, qancha surmang foyda yoʻq. Bu transfer muvaffaqiyatsiz.'],['jupanbot','19','Hisobchi bot','ε ni maksimal qilsak, hammasi agʻdariladi!']]);
+  if(touched.edge){pass('ym',1,s==='A'&&t==='A'&&v.A<=0&&Math.abs(e-minEps('A','A'))<=0.03);pass('ym',2,s==='A'&&t==='C'&&e>=1.5&&v.C>0);
+    pass('ym',3,s==='ens'&&v.A<=0&&v.C<=0&&Math.abs(e-Math.max(minEps('A','ens'),minEps('C','ens')))<=0.03)}
+}
+['y-t','y-s','y-e'].forEach(function(id){$(id).addEventListener('input',function(){touched.edge=true;drawY()})});drawY();
+
+/* ===== 장면 3 ===== */
+var seed=1;function rnd(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+function nrm(){var u=1-rnd(),v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function batch(n,mix,sh){var a=[],k=Math.round(n*mix);for(var i=0;i<n;i++)a.push(i<k?sh+nrm():nrm());return a.sort(function(p,q){return p-q})}
+function D(a,b){var i=0,j=0,n=a.length,m=b.length,d=0;while(i<n&&j<m){var v=Math.min(a[i],b[j]);while(i<n&&a[i]<=v)i++;while(j<m&&b[j]<=v)j++;d=Math.max(d,Math.abs(i/n-j/m))}return d}
+function trial(n,mix,sh,ca,N){seed=12345;var c=ca*Math.sqrt(2/n),hit=0,fa=0;for(var i=0;i<N;i++){var a=batch(n,0,0);if(D(a,batch(n,mix,sh))>c)hit++;if(D(a,batch(n,0,0))>c)fa++}return {hit:hit/N,fa:fa/N,c:c}}
+function drawZ(){
+  var mix=+$('z-mix').value,sh=+$('z-sh').value,ca=+$('z-a').value,n=+$('z-n').value;
+  $('z-mix-o').textContent=(mix*100).toFixed(1)+'%';$('z-sh-o').textContent=sh.toFixed(1);$('z-n-o').textContent=n;
+  var r=trial(n,mix,sh,ca,100),loss=Math.round((1-r.hit)*100*10+r.fa*100);
+  card('zc1',pct(r.hit,0),r.hit>=0.9?'good':r.hit>=0.5?'warn':'bad');card('zc2',pct(r.fa,0),r.fa<=0.06?'good':'bad');card('zc3',loss,'');card('zc4',r.c.toFixed(3),'');
+  bars('zg1',[['Hujum toʻplamini toʻsish',r.hit,'#1d9b5f',pct(r.hit,0)],['Oddiy toʻplamni notoʻgʻri toʻsish',r.fa,'#d23c3c',pct(r.fa,0)]],1);
+  var g=axes('Toʻplam hajmi →','Toʻsish darajasi'),pts=[];for(var k=200;k<=4000;k+=400){var q=trial(k,mix,sh,ca,30);pts.push([40+410*(k-200)/3800,200-190*q.hit])}
+  g+='<polyline points="'+pts.map(function(p){return p.join(',')}).join(' ')+'" fill="none" stroke="#2f6fdb" stroke-width="2.5"/><line x1="40" y1="'+(200-190*0.9)+'" x2="450" y2="'+(200-190*0.9)+'" stroke="#1d9b5f" stroke-dasharray="4 3"/><text x="446" y="'+(196-190*0.9)+'" font-size="10" text-anchor="end" fill="#1d9b5f">90%</text>';
+  g+='<circle cx="'+(40+410*(n-200)/3800)+'" cy="'+(200-190*r.hit)+'" r="6" fill="#e0662f"/>';$('zg2').innerHTML=g;
+  talk('zt',[['doctor',r.hit>=0.9&&r.fa<=0.06?'16':'09','Doktor',r.hit>=0.9&&r.fa<=0.06?'Hujumni deyarli toʻsadi, oddiyni deyarli oʻtkazadi. Bu chegara oʻzgarsa nima boʻladi?':'Toʻsish va notoʻgʻri toʻsishni birga koʻring. Bittasini yaxshilash oson.'],
+    ['haru','07','Yordamchi','100 toʻplamdan '+Math.round(r.hit*100)+'guruh bloklandi, normal '+Math.round(r.fa*100)+'guruh notoʻgʻri bloklandi, zarar '+loss+'.'],
+    ['fruitfly','09','Pashsha',mix<=0.02?'Oz-ozdan aralashtirilgani uchun deyarli ushlanmaydi. Firibgar shu yoʻlni tanlaydi.':'Aralash ulushini 1–2% ga tushirsak-chi?'],['jupanbot','12','Hisobchi bot','Chegarani 10% qilsak, hammasi toʻsiladi!']]);
+  if(touched.gate){pass('zm',1,r.hit>=0.9&&r.fa<=0.06);pass('zm',2,mix<=0.02&&r.hit<0.3);pass('zm',3,sh<=2&&r.hit>=0.9)}
+}
+var zt;['z-mix','z-sh','z-a','z-n'].forEach(function(id){$(id).addEventListener('input',function(){touched.gate=true;clearTimeout(zt);zt=setTimeout(drawZ,120)})});drawZ();
+window.PRACTICE={best:best,evalX:evalX,cost:cost,minEps:minEps,trial:trial,shares:shares};
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body></html>

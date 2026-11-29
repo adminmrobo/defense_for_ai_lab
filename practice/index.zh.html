@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "defense_for_ai_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>最后一章 · 实战练习场——考试安全运营室 | AI 推理屏障辩论</title>
+<meta name="description" content="亲自运营考场屏障预算、判定边界推移、入口统计过滤阈值设定的模拟器。">
+<meta property="og:title" content="实战练习场——考试安全运营室">
+<meta property="og:image" content="../assets/img/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%231d9b5f%22/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--rule:#dfe3ec;--soft:#f6f7fb;--text:#1f2330;--muted:#5d6475;--env:#1d9b5f;--env-soft:#effaf4;--dec:#2f6fdb;--dec-soft:#eaf1fd;--ok:#1d9b5f;--bad:#d23c3c;--warn:#c7860b;--doc:#7c5cd6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--text);font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.75;word-break:keep-all;overflow-x:hidden}
+.wrap{max-width:1060px;margin:0 auto;padding:0 1.1rem}
+header{padding:2rem 0 1rem}
+header a{font-size:13.5px;color:var(--dec)}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.3;margin:.4rem 0}
+.lead{color:var(--muted)}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.2rem 0 1rem;border-bottom:1px solid var(--rule)}
+.tabs a{padding:.55rem 1rem;text-decoration:none;color:var(--muted);font-weight:700;border-bottom:3px solid transparent;font-size:14.5px}
+.tabs a.on{color:var(--text);border-color:var(--text)}
+.scene{display:none}.scene.on{display:block}
+.situ{background:var(--soft);border-radius:12px;padding:1rem 1.1rem;font-size:15px;margin-bottom:1rem}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+.grid2>*{min-width:0}
+.ctl{border-radius:12px;padding:.9rem 1rem;border:1px solid}
+.ctl.env{background:var(--env-soft);border-color:#b6e3c8}.ctl.dec{background:var(--dec-soft);border-color:#b9cff5}
+.ctl h4{font-size:14px;margin-bottom:.4rem}.ctl.env h4{color:var(--env)}.ctl.dec h4{color:var(--dec)}
+.ctl label{display:flex;gap:.5rem;align-items:center;font-size:14px;margin:.35rem 0;flex-wrap:wrap}
+.ctl input[type=range]{width:160px}
+.ctl output{font-weight:700;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.card{border:1px solid var(--rule);border-radius:10px;padding:.6rem .8rem}
+.card span{font-size:12px;color:var(--muted);display:block}
+.card b{font-size:20px;font-variant-numeric:tabular-nums}
+.card.good b{color:var(--ok)}.card.bad b{color:var(--bad)}.card.warn b{color:var(--warn)}
+.viz{border:1px solid var(--rule);border-radius:10px;padding:.6rem;background:#fff}
+.viz h5{font-size:13.5px;margin:0 0 .3rem .2rem}
+.viz svg{width:100%;height:auto;display:block}
+.talk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:1rem 0}
+.talk div{display:flex;gap:.55rem;align-items:flex-start;font-size:14px;background:var(--soft);border-radius:10px;padding:.5rem .7rem}
+.talk img{width:44px;height:44px;border-radius:8px;border:1px solid var(--rule);background:#fff;image-rendering:pixelated;flex-shrink:0}
+.missions{border:2px solid var(--text);border-radius:12px;padding:.9rem 1rem;margin:1rem 0}
+.missions h4{font-size:15px;margin-bottom:.3rem}
+.missions li{list-style:none;font-size:14.5px;margin:.35rem 0;padding-left:1.7rem;position:relative}
+.missions li::before{content:'○';position:absolute;left:0;color:var(--muted);font-weight:700}
+.missions li.pass::before{content:'✔';color:var(--ok)}
+.missions li.pass{color:var(--ok)}
+.back{font-size:14px;margin:.6rem 0 1.4rem}
+.wrapup{border:2px solid var(--doc);border-radius:12px;padding:1rem 1.1rem;background:#faf8ff;margin:2rem 0}
+footer{border-top:1px solid var(--rule);padding:1.6rem 0 3rem;font-size:13.5px;color:var(--muted);margin-top:1.5rem}
+@media (max-width:760px){.grid2,.talk{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><!-- lab-kg:head -->
+<meta name="citation_title" content="最后一章 · 实战练习场——考试安全运营室 | AI 推理屏障辩论">
+<meta name="dc.title" content="最后一章 · 实战练习场——考试安全运营室 | AI 推理屏障辩论">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="AI的推理受到干扰一定是坏事吗？——AI 推理壁垒正反方辩论 | 果蝇实验室">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head><body>
+<div class="wrap">
+<header>
+  <a href="../index.html">← 返回正文：妨碍 AI 的推理是坏事吗？</a>
+  <h1>最后一章 · 实战练习场——考试安全运营室</h1>
+  <p class="lead">亲自运营辩论中提到的屏障。绿色框为不可改变的环境，蓝色框为您的决定。任务需操作后才判定。</p>
+</header>
+<nav class="tabs" id="tabs"><a href="#exam" data-t="exam">① 考场：屏障预算</a><a href="#edge" data-t="edge">② 图像 AI：边界推移</a><a href="#gate" data-t="gate">③ 金融入口：过滤阈值</a></nav>
+
+<!-- 장면 1 -->
+<section class="scene" id="s-exam">
+  <div class="situ"><b>情境。</b>您是考试机构的安全负责人。预算为 6。在补丁打印(2)、每份试卷换补丁(2)、考试须知(1)、网络关口(5)中挑选，降低考生可能使用的 AI 路径上答案泄露的概率。屏蔽率为正文第 4 章的教学假设值。</div>
+  <div class="grid2">
+    <div class="ctl env"><h4>环境（市场条件）</h4>
+      <label>使用公开 AI（本机）的比例 <input type="range" id="x-l" min="0" max="80" step="5" value="20"><output id="x-l-o">20%</output></label>
+      <label>加密通信应用的比例 <input type="range" id="x-e" min="0" max="50" step="5" value="10"><output id="x-e-o">10%</output></label>
+      <label><input type="checkbox" id="x-crop"> 攻击者遮挡或裁切拍摄</label>
+      <p style="font-size:12.5px;color:var(--muted)">其余为商用应用，其中一半有考试政策。</p>
+    </div>
+    <div class="ctl dec"><h4>我的决定（预算 6）</h4>
+      <label><input type="checkbox" id="x-patch"> 补丁打印 (2)</label>
+      <label><input type="checkbox" id="x-rot"> 每份试卷换补丁 (2，需有补丁才有效)</label>
+      <label><input type="checkbox" id="x-notice"> 考试须知 (1)</label>
+      <label><input type="checkbox" id="x-gate"> 网络关口 (5)</label>
+    </div>
+  </div>
+  <div class="cards"><div class="card" id="xc1"><span>加权平均泄露</span><b>-</b></div><div class="card" id="xc2"><span>最弱路径</span><b>-</b></div><div class="card" id="xc3"><span>已用预算</span><b>-</b></div><div class="card" id="xc4"><span>与预算内最优的差距</span><b>-</b></div></div>
+  <div class="grid2"><div class="viz"><h5>各路径泄露概率</h5><svg id="xg1" viewBox="0 0 460 230"></svg></div><div class="viz"><h5>所有组合：预算 对 加权泄露（● 我的选择，★ 预算内最优）</h5><svg id="xg2" viewBox="0 0 460 230"></svg></div></div>
+  <div class="talk" id="xt"></div>
+  <div class="missions"><h4>任务</h4><ul id="xm"><li data-m="1">在预算 6 内找出加权平均泄露最低的组合（与最优相差 0.5 个百分点以内）</li><li data-m="2">陷阱观察：打开裁切拍摄，确认同一组合的泄露上升</li><li data-m="3">改变条件：将公开 AI 比例提到 50% 以上后，再找最优组合</li></ul></div>
+  <p class="back">回看所学：<a href="../index.html#ch4">第4章 考场演示</a> · <a href="../index.html#ch3">第3章 注入</a></p>
+</section>
+
+<!-- 장면 2 -->
+<section class="scene" id="s-edge">
+  <div class="situ"><b>情境。</b>有三个读取图像的 AI（A·B·C）。图像 x = (2, 1)，要将其推过边界以改变判定，需推多远？推动量 ε 越大，越容易被人察觉。与正文第 2 章的模型相同。</div>
+  <div class="grid2">
+    <div class="ctl env"><h4>环境</h4>
+      <label>目标 AI <select id="y-t"><option value="A">AI-A</option><option value="B">AI-B</option><option value="C">AI-C</option></select></label>
+      <p style="font-size:13px">A: 2x₁ + x₂ − 3 · B: x₁ + 2x₂ − 2.5 · C: 2x₁ − 2x₂ − 1（得分 &gt; 0 则为③）</p>
+    </div>
+    <div class="ctl dec"><h4>我的决定</h4>
+      <label>拼接的目标对象 <select id="y-s"><option value="A">针对 AI-A</option><option value="ens">针对 A+C 组合</option></select></label>
+      <label>推动量 ε <input type="range" id="y-e" min="0" max="2" step="0.01" value="0"><output id="y-e-o">0.00</output></label>
+    </div>
+  </div>
+  <div class="cards"><div class="card" id="yc1"><span>目标 AI 得分</span><b>-</b></div><div class="card" id="yc2"><span>被翻转的 AI</span><b>-</b></div><div class="card" id="yc3"><span>所需最小 ε</span><b>-</b></div><div class="card" id="yc4"><span>可察觉程度</span><b>-</b></div></div>
+  <div class="grid2"><div class="viz"><h5>三个 AI 的得分（低于 0 则翻转为⑤）</h5><svg id="yg1" viewBox="0 0 460 230"></svg></div><div class="viz"><h5>随 ε 变化的目标 AI 得分（● 当前）</h5><svg id="yg2" viewBox="0 0 460 230"></svg></div></div>
+  <div class="talk" id="yt"></div>
+  <div class="missions"><h4>任务</h4><ul id="ym"><li data-m="1">找出用 AI-A 专用拼接翻转 AI-A 的最小 ε（±0.03）</li><li data-m="2">陷阱观察：用 AI-A 专用拼接攻击 AI-C，即使把 ε 提到 1.5 以上也不翻转</li><li data-m="3">改变条件：找出用组合拼接同时翻转 A 与 C 的最小 ε（±0.03）</li></ul></div>
+  <p class="back">回看所学：<a href="../index.html#ch2">第2章 对抗样本</a> · <a href="../index.html#ch1">第1章 贝叶斯</a></p>
+</section>
+
+<!-- 장면 3 -->
+<section class="scene" id="s-gate">
+  <div class="situ"><b>情境。</b>在金融异常交易检测 AI 的入口设置 KS 统计过滤器。混有对抗交易的批次要拦截，正常批次要放行。漏掉一个攻击批次的损失记为 10，误拦一个正常批次的损失记为 1（示例值）。</div>
+  <div class="grid2">
+    <div class="ctl env"><h4>环境</h4>
+      <label>混入的对抗比例 <input type="range" id="z-mix" min="0.01" max="0.2" step="0.001" value="0.081"><output id="z-mix-o">8.1%</output></label>
+      <label>攻击强度 <input type="range" id="z-sh" min="1" max="4" step="0.5" value="3"><output id="z-sh-o">3.0</output></label>
+    </div>
+    <div class="ctl dec"><h4>我的决定</h4>
+      <label>显著性水平（阈值） <select id="z-a"><option value="1.628">1%（严格放行）</option><option value="1.358" selected>5%</option><option value="1.224">10%（轻易拦截）</option></select></label>
+      <label>批次大小 <input type="range" id="z-n" min="200" max="4000" step="200" value="400"><output id="z-n-o">400</output></label>
+    </div>
+  </div>
+  <div class="cards"><div class="card" id="zc1"><span>攻击批次拦截率</span><b>-</b></div><div class="card" id="zc2"><span>正常批次误拦率</span><b>-</b></div><div class="card" id="zc3"><span>损失合计（100+100 批次）</span><b>-</b></div><div class="card" id="zc4"><span>基准值</span><b>-</b></div></div>
+  <div class="grid2"><div class="viz"><h5>拦截率与误拦率</h5><svg id="zg1" viewBox="0 0 460 230"></svg></div><div class="viz"><h5>随批次大小变化的拦截率（● 当前）</h5><svg id="zg2" viewBox="0 0 460 230"></svg></div></div>
+  <div class="talk" id="zt"></div>
+  <div class="missions"><h4>任务</h4><ul id="zm"><li data-m="1">做到拦截率 90% 以上、误拦率 6% 以下</li><li data-m="2">陷阱观察：把混入比例降到 2% 以下，确认拦截率跌破 30%（小幅下降）</li><li data-m="3">改变条件：攻击强度 2.0 以下也保持拦截率 90% 以上</li></ul></div>
+  <p class="back">回看所学：<a href="../index.html#ch5">第5章 用作防御</a></p>
+</section>
+
+<div class="wrapup"><b>三个场景共同提出的问题。</b>屏障总是用成本（预算、可察觉程度、正常用户误拦）换来的。若不看最弱路径在哪里、攻击者会如何绕开（裁切拍摄、其他 AI、少量混入），就会被平均数字误导。模型中的拦截率与损失仅为教学示例，并非实际考试或金融安全运营的建议。</div>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">本页汇集了本页中出现的概念、方法、生物对应、主张与开放问题。可搜索、点击项目查看邻接关系，并通过"查看说明"返回正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引（附出处）下载为文件。可用于Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV），以及合并多页（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "practice/index", "nodes": [{"id": "lab:method/patch-printing", "type": "Method", "label": {"ko": "패치 인쇄", "en": "patch-printing", "zh": "打印补丁"}, "page": "practice/index", "anchor": "#x-patch", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm", "crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "시험지에 AI의 추론을 방해하는 패치를 인쇄해 AI 경로로 정답이 새어 나갈 확률을 낮춘다.", "zh": "在试卷上打印干扰 AI 推理的补丁，降低答案经由 AI 途径泄露的概率。"}}, {"id": "lab:method/patch-rotation", "type": "Method", "label": {"ko": "시험지마다 패치 바꾸기", "en": "patch-rotation", "zh": "每份试卷更换补丁"}, "page": "practice/index", "anchor": "#x-rot", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm", "crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "시험지마다 패치를 바꿔 한 가지 패치에 맞춘 우회를 어렵게 하며, 패치가 있어야 효과가 있다.", "zh": "每份试卷更换补丁，让只针对某一种补丁的绕过变得困难；补丁必须存在才有效果。"}}, {"id": "lab:method/exam-notice", "type": "Method", "label": {"ko": "시험 안내문", "en": "exam-notice", "zh": "考试须知"}, "page": "practice/index", "anchor": "#x-notice", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm", "crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "시험 안내문으로 AI 앱의 시험 정책이 작동하도록 유도해 유출 확률을 줄인다.", "zh": "通过考试须知引导 AI 应用启用其考试政策，从而降低泄露概率。"}}, {"id": "lab:method/network-gate", "type": "Method", "label": {"ko": "네트워크 관문", "en": "network-gate", "zh": "网络关口"}, "page": "practice/index", "anchor": "#x-gate", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "예산 5가 드는 네트워크 관문으로 수험생이 쓰는 AI 경로를 차단해 정답 유출을 막는다.", "zh": "用预算为 5 的网络关口拦截考生使用的 AI 途径，防止答案泄露。"}}, {"id": "lab:concept/budget-constrained-optimum", "type": "Concept", "label": {"ko": "예산 제약 하의 최적 조합", "en": "budget-constrained-optimum", "zh": "预算约束下的最优组合"}, "page": "practice/index", "anchor": "#s-exam", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "예산 6 안에서 방어 수단을 조합해 가중 평균 유출이 가장 낮은 선택을 찾는다.", "zh": "在预算 6 之内组合各种防御手段，找出加权平均泄露最低的方案。"}}, {"id": "lab:concept/weighted-average-leak", "type": "Metric", "label": {"ko": "가중 평균 유출", "en": "weighted-average-leak", "zh": "加权平均泄露"}, "page": "practice/index", "anchor": "#xm", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "경로별 유출 확률을 해당 경로를 쓰는 수험생 비율로 가중해 평균한 값이다.", "zh": "将各途径的泄露概率按使用该途径的考生比例加权后取平均所得的值。"}}, {"id": "lab:concept/weakest-path", "type": "Concept", "label": {"ko": "가장 약한 경로", "en": "weakest-path", "zh": "最薄弱途径"}, "page": "practice/index", "anchor": "#x-l", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "방어를 조합해도 유출 확률이 가장 높게 남는 경로로, 공격자가 노리는 곳이다.", "zh": "即使组合了各种防御，泄露概率仍然最高的途径，也是攻击者瞄准的地方。"}}, {"id": "lab:concept/cropped-photo-evasion", "type": "Limitation", "label": {"ko": "가리거나 잘라 찍기", "en": "cropped-photo-evasion", "zh": "遮挡或裁剪后拍摄"}, "page": "practice/index", "anchor": "#x-crop", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["crime", "llm"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "공격자가 패치를 가리거나 잘라 찍으면 같은 방어 조합에서도 유출이 늘어난다.", "zh": "攻击者遮挡或裁剪补丁后再拍摄，即使防御组合不变，泄露也会增加。"}}, {"id": "lab:concept/adversarial-example", "type": "Concept", "label": {"ko": "적대적 예제", "en": "adversarial-example", "zh": "对抗样本"}, "page": "practice/index", "anchor": "#s-edge", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "사람 눈에는 거의 티 나지 않게 입력을 조금 밀어 AI의 판단을 바꾸는 입력이다.", "zh": "对输入做几乎难以被人眼察觉的微小推动，从而改变 AI 判断的输入。"}}, {"id": "lab:concept/decision-boundary-push", "type": "Concept", "label": {"ko": "경계 너머로 밀기", "en": "decision-boundary-push", "zh": "推过边界"}, "page": "practice/index", "anchor": "#y-s", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "입력을 경계 너머로 얼마나 밀어야 판단이 뒤집히는지가 공격에 필요한 최소 미는 양이다.", "zh": "把输入推过边界多远才能翻转判断，这个量就是攻击所需的最小推动量。"}}, {"id": "lab:concept/perturbation-size", "type": "Metric", "label": {"ko": "미는 양 ε", "en": "perturbation-epsilon", "zh": "推动量 ε"}, "page": "practice/index", "anchor": "#y-e", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "입력을 미는 양 ε이 클수록 판단은 더 쉽게 뒤집히지만 사람 눈에 더 잘 띈다.", "zh": "推动输入的量 ε 越大，判断越容易被翻转，但也越容易被人眼发现。"}}, {"id": "lab:concept/adversarial-transferability", "type": "Limitation", "label": {"ko": "다른 AI에 대한 전이 한계", "en": "adversarial-transferability", "zh": "向其他 AI 迁移的局限"}, "page": "practice/index", "anchor": "#y-t", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "한 AI에 맞춘 조각은 다른 AI를 잘 뒤집지 못해, ε을 키워도 실패할 수 있다.", "zh": "针对某一个 AI 调整出来的扰动很难翻转其他 AI，即使加大 ε 也可能失败。"}}, {"id": "lab:method/ks-statistical-filter", "type": "Method", "label": {"ko": "KS 통계 필터", "en": "ks-statistical-filter", "zh": "KS 统计过滤器"}, "page": "practice/index", "anchor": "#s-gate", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm", "crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "입구에서 거래 묶음의 분포를 통계적으로 검사해 적대적 거래가 섞인 묶음을 막는 필터이다.", "zh": "在入口处对交易批次的分布做统计检验，拦截混入对抗性交易的批次的过滤器。"}}, {"id": "lab:concept/detection-vs-false-block", "type": "Concept", "label": {"ko": "차단율과 오차단율의 교환", "en": "detection-vs-false-block", "zh": "拦截率与误拦率的权衡"}, "page": "practice/index", "anchor": "#z-a", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm", "crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "유의수준을 엄격하게 하면 정상 묶음은 잘 통과하지만 공격 묶음을 놓치는 손해가 커진다.", "zh": "显著性水平设得越严格，正常批次越容易通过，但漏掉攻击批次的损失也越大。"}}, {"id": "lab:limitation/small-drop", "type": "Limitation", "label": {"ko": "스몰 드롭", "en": "small-drop", "zh": "Small Drop"}, "page": "practice/index", "anchor": "#z-sh", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["llm", "crime"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "섞인 적대적 비율이 아주 낮아지면 묶음 단위 필터의 차단율이 급격히 떨어진다.", "zh": "当混入的对抗性比例变得很低时，批次级过滤器的拦截率会急剧下降。"}}, {"id": "lab:topic/adaptive-evasion", "type": "Topic", "label": {"ko": "적응형 탐지 회피", "en": "Adaptive evasion", "zh": "自适应检测规避"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/crime-anomaly-detection", "type": "Topic", "label": {"ko": "범죄 이상 탐지", "en": "Anomaly detection for crime", "zh": "犯罪异常检测"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/incentive-design", "type": "Topic", "label": {"ko": "인센티브·디스인센티브 설계", "en": "Incentive design", "zh": "激励与反激励设计"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/jailbreak-defense", "type": "Topic", "label": {"ko": "탈옥과 방어", "en": "Jailbreaks and defenses", "zh": "越狱与防御"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/layered-defense", "type": "Topic", "label": {"ko": "다층 방어", "en": "Layered defense", "zh": "多层防御"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}, {"id": "lab:topic/reasoning-limits", "type": "Topic", "label": {"ko": "추론의 한계", "en": "Limits of LLM reasoning", "zh": "推理的局限"}, "page": "practice/index", "anchor": "#kg", "level": 1, "status": "known", "confidence": "medium", "auto": "llmkg-2026-11-29"}], "edges": [{"s": "lab:method/patch-printing", "p": "lab:broader", "o": "lab:topic/layered-defense", "anchor": "#x-patch", "confidence": "low"}, {"s": "lab:method/patch-rotation", "p": "lab:broader", "o": "lab:topic/layered-defense", "anchor": "#x-rot", "confidence": "low"}, {"s": "lab:method/exam-notice", "p": "lab:broader", "o": "lab:topic/layered-defense", "anchor": "#x-notice", "confidence": "low"}, {"s": "lab:method/network-gate", "p": "lab:broader", "o": "lab:topic/layered-defense", "anchor": "#x-gate", "confidence": "low"}, {"s": "lab:concept/budget-constrained-optimum", "p": "lab:broader", "o": "lab:topic/incentive-design", "anchor": "#s-exam", "confidence": "low"}, {"s": "lab:concept/weighted-average-leak", "p": "lab:broader", "o": "lab:topic/layered-defense", "anchor": "#xm", "confidence": "low"}, {"s": "lab:concept/weakest-path", "p": "lab:broader", "o": "lab:topic/layered-defense", "anchor": "#x-l", "confidence": "low"}, {"s": "lab:concept/cropped-photo-evasion", "p": "lab:broader", "o": "lab:topic/adaptive-evasion", "anchor": "#x-crop", "confidence": "low"}, {"s": "lab:concept/adversarial-example", "p": "lab:broader", "o": "lab:topic/jailbreak-defense", "anchor": "#s-edge", "confidence": "low"}, {"s": "lab:concept/decision-boundary-push", "p": "lab:broader", "o": "lab:topic/jailbreak-defense", "anchor": "#y-s", "confidence": "low"}, {"s": "lab:concept/perturbation-size", "p": "lab:broader", "o": "lab:topic/jailbreak-defense", "anchor": "#y-e", "confidence": "low"}, {"s": "lab:concept/adversarial-transferability", "p": "lab:broader", "o": "lab:topic/reasoning-limits", "anchor": "#y-t", "confidence": "low"}, {"s": "lab:method/ks-statistical-filter", "p": "lab:broader", "o": "lab:topic/crime-anomaly-detection", "anchor": "#s-gate", "confidence": "low"}, {"s": "lab:concept/detection-vs-false-block", "p": "lab:broader", "o": "lab:topic/crime-anomaly-detection", "anchor": "#z-a", "confidence": "low"}, {"s": "lab:limitation/small-drop", "p": "lab:broader", "o": "lab:topic/crime-anomaly-detection", "anchor": "#z-sh", "confidence": "low"}, {"s": "lab:method/patch-rotation", "p": "lab:prerequisiteOf", "o": "lab:method/patch-printing", "anchor": "#x-rot", "confidence": "low"}, {"s": "lab:method/patch-printing", "p": "lab:hasLimitation", "o": "lab:concept/cropped-photo-evasion", "anchor": "#x-patch", "confidence": "low"}, {"s": "lab:concept/weighted-average-leak", "p": "lab:measuredBy", "o": "lab:concept/budget-constrained-optimum", "anchor": "#xm", "confidence": "low"}, {"s": "lab:concept/perturbation-size", "p": "lab:partOf", "o": "lab:concept/decision-boundary-push", "anchor": "#y-e", "confidence": "low"}, {"s": "lab:concept/adversarial-example", "p": "lab:hasLimitation", "o": "lab:concept/adversarial-transferability", "anchor": "#s-edge", "confidence": "low"}, {"s": "lab:method/ks-statistical-filter", "p": "lab:addressedBy", "o": "lab:concept/adversarial-example", "anchor": "#s-gate", "confidence": "low"}, {"s": "lab:limitation/small-drop", "p": "lab:hasLimitation", "o": "lab:method/ks-statistical-filter", "anchor": "#z-sh", "confidence": "low"}, {"s": "lab:concept/detection-vs-false-block", "p": "lab:appliesIn", "o": "lab:method/ks-statistical-filter", "anchor": "#z-a", "confidence": "low"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"마지막 장 · 실전 연습장 — 시험 보안 운영실 | AI 추론 장벽 토론","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"AI의 추론을 방해하는 것은 나쁜가? — AI 추론 장벽 찬반 토론 | 초파리 연구실","schema:about":[{"@id":"lab:method/patch-printing"},{"@id":"lab:method/patch-rotation"},{"@id":"lab:method/exam-notice"},{"@id":"lab:method/network-gate"},{"@id":"lab:concept/budget-constrained-optimum"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:method/patch-printing","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"패치 인쇄","@language":"ko"},{"@value":"patch-printing","@language":"en"}],"skos:definition":[{"@value":"시험지에 AI의 추론을 방해하는 패치를 인쇄해 AI 경로로 정답이 새어 나갈 확률을 낮춘다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#x-patch","lab:broader":[{"@id":"lab:topic/layered-defense"}],"skos:broader":[{"@id":"lab:topic/layered-defense"}],"lab:hasLimitation":[{"@id":"lab:concept/cropped-photo-evasion"}]},{"@id":"lab:method/patch-rotation","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"시험지마다 패치 바꾸기","@language":"ko"},{"@value":"patch-rotation","@language":"en"}],"skos:definition":[{"@value":"시험지마다 패치를 바꿔 한 가지 패치에 맞춘 우회를 어렵게 하며, 패치가 있어야 효과가 있다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#x-rot","lab:broader":[{"@id":"lab:topic/layered-defense"}],"skos:broader":[{"@id":"lab:topic/layered-defense"}],"lab:prerequisiteOf":[{"@id":"lab:method/patch-printing"}]},{"@id":"lab:method/exam-notice","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"시험 안내문","@language":"ko"},{"@value":"exam-notice","@language":"en"}],"skos:definition":[{"@value":"시험 안내문으로 AI 앱의 시험 정책이 작동하도록 유도해 유출 확률을 줄인다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#x-notice","lab:broader":[{"@id":"lab:topic/layered-defense"}],"skos:broader":[{"@id":"lab:topic/layered-defense"}]},{"@id":"lab:method/network-gate","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"네트워크 관문","@language":"ko"},{"@value":"network-gate","@language":"en"}],"skos:definition":[{"@value":"예산 5가 드는 네트워크 관문으로 수험생이 쓰는 AI 경로를 차단해 정답 유출을 막는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#x-gate","lab:broader":[{"@id":"lab:topic/layered-defense"}],"skos:broader":[{"@id":"lab:topic/layered-defense"}]},{"@id":"lab:concept/budget-constrained-optimum","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"예산 제약 하의 최적 조합","@language":"ko"},{"@value":"budget-constrained-optimum","@language":"en"}],"skos:definition":[{"@value":"예산 6 안에서 방어 수단을 조합해 가중 평균 유출이 가장 낮은 선택을 찾는다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#s-exam","lab:broader":[{"@id":"lab:topic/incentive-design"}],"skos:broader":[{"@id":"lab:topic/incentive-design"}]},{"@id":"lab:concept/weighted-average-leak","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"가중 평균 유출","@language":"ko"},{"@value":"weighted-average-leak","@language":"en"}],"skos:definition":[{"@value":"경로별 유출 확률을 해당 경로를 쓰는 수험생 비율로 가중해 평균한 값이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#xm","lab:broader":[{"@id":"lab:topic/layered-defense"}],"skos:broader":[{"@id":"lab:topic/layered-defense"}],"lab:measuredBy":[{"@id":"lab:concept/budget-constrained-optimum"}]},{"@id":"lab:concept/weakest-path","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가장 약한 경로","@language":"ko"},{"@value":"weakest-path","@language":"en"}],"skos:definition":[{"@value":"방어를 조합해도 유출 확률이 가장 높게 남는 경로로, 공격자가 노리는 곳이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#x-l","lab:broader":[{"@id":"lab:topic/layered-defense"}],"skos:broader":[{"@id":"lab:topic/layered-defense"}]},{"@id":"lab:concept/cropped-photo-evasion","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"가리거나 잘라 찍기","@language":"ko"},{"@value":"cropped-photo-evasion","@language":"en"}],"skos:definition":[{"@value":"공격자가 패치를 가리거나 잘라 찍으면 같은 방어 조합에서도 유출이 늘어난다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#x-crop","lab:broader":[{"@id":"lab:topic/adaptive-evasion"}],"skos:broader":[{"@id":"lab:topic/adaptive-evasion"}]},{"@id":"lab:concept/adversarial-example","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"적대적 예제","@language":"ko"},{"@value":"adversarial-example","@language":"en"}],"skos:definition":[{"@value":"사람 눈에는 거의 티 나지 않게 입력을 조금 밀어 AI의 판단을 바꾸는 입력이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#s-edge","lab:broader":[{"@id":"lab:topic/jailbreak-defense"}],"skos:broader":[{"@id":"lab:topic/jailbreak-defense"}],"lab:hasLimitation":[{"@id":"lab:concept/adversarial-transferability"}]},{"@id":"lab:concept/decision-boundary-push","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"경계 너머로 밀기","@language":"ko"},{"@value":"decision-boundary-push","@language":"en"}],"skos:definition":[{"@value":"입력을 경계 너머로 얼마나 밀어야 판단이 뒤집히는지가 공격에 필요한 최소 미는 양이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#y-s","lab:broader":[{"@id":"lab:topic/jailbreak-defense"}],"skos:broader":[{"@id":"lab:topic/jailbreak-defense"}]},{"@id":"lab:concept/perturbation-size","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"미는 양 ε","@language":"ko"},{"@value":"perturbation-epsilon","@language":"en"}],"skos:definition":[{"@value":"입력을 미는 양 ε이 클수록 판단은 더 쉽게 뒤집히지만 사람 눈에 더 잘 띈다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#y-e","lab:broader":[{"@id":"lab:topic/jailbreak-defense"}],"skos:broader":[{"@id":"lab:topic/jailbreak-defense"}],"lab:partOf":[{"@id":"lab:concept/decision-boundary-push"}]},{"@id":"lab:concept/adversarial-transferability","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"다른 AI에 대한 전이 한계","@language":"ko"},{"@value":"adversarial-transferability","@language":"en"}],"skos:definition":[{"@value":"한 AI에 맞춘 조각은 다른 AI를 잘 뒤집지 못해, ε을 키워도 실패할 수 있다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#y-t","lab:broader":[{"@id":"lab:topic/reasoning-limits"}],"skos:broader":[{"@id":"lab:topic/reasoning-limits"}]},{"@id":"lab:method/ks-statistical-filter","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"KS 통계 필터","@language":"ko"},{"@value":"ks-statistical-filter","@language":"en"}],"skos:definition":[{"@value":"입구에서 거래 묶음의 분포를 통계적으로 검사해 적대적 거래가 섞인 묶음을 막는 필터이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#s-gate","lab:broader":[{"@id":"lab:topic/crime-anomaly-detection"}],"skos:broader":[{"@id":"lab:topic/crime-anomaly-detection"}],"lab:addressedBy":[{"@id":"lab:concept/adversarial-example"}]},{"@id":"lab:concept/detection-vs-false-block","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"차단율과 오차단율의 교환","@language":"ko"},{"@value":"detection-vs-false-block","@language":"en"}],"skos:definition":[{"@value":"유의수준을 엄격하게 하면 정상 묶음은 잘 통과하지만 공격 묶음을 놓치는 손해가 커진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#z-a","lab:broader":[{"@id":"lab:topic/crime-anomaly-detection"}],"skos:broader":[{"@id":"lab:topic/crime-anomaly-detection"}],"lab:appliesIn":[{"@id":"lab:method/ks-statistical-filter"}]},{"@id":"lab:limitation/small-drop","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"스몰 드롭","@language":"ko"},{"@value":"small-drop","@language":"en"}],"skos:definition":[{"@value":"섞인 적대적 비율이 아주 낮아지면 묶음 단위 필터의 차단율이 급격히 떨어진다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#z-sh","lab:broader":[{"@id":"lab:topic/crime-anomaly-detection"}],"skos:broader":[{"@id":"lab:topic/crime-anomaly-detection"}],"lab:hasLimitation":[{"@id":"lab:method/ks-statistical-filter"}]},{"@id":"lab:topic/adaptive-evasion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"적응형 탐지 회피","@language":"ko"},{"@value":"Adaptive evasion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/crime-anomaly-detection","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"범죄 이상 탐지","@language":"ko"},{"@value":"Anomaly detection for crime","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/incentive-design","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"인센티브·디스인센티브 설계","@language":"ko"},{"@value":"Incentive design","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/jailbreak-defense","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"탈옥과 방어","@language":"ko"},{"@value":"Jailbreaks and defenses","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/layered-defense","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"다층 방어","@language":"ko"},{"@value":"Layered defense","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"},{"@id":"lab:topic/reasoning-limits","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"추론의 한계","@language":"ko"},{"@value":"Limits of LLM reasoning","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:page":"practice/index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "最后一章 · 实战练习场——考试安全运营室 | AI 推理屏障辩论", "number": "01", "series": "AI的推理受到干扰一定是坏事吗？——AI 推理壁垒正反方辩论 | 果蝇实验室", "date": "2026-11-29", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/patch-printing", "lab:method/patch-rotation", "lab:method/exam-notice", "lab:method/network-gate", "lab:concept/budget-constrained-optimum"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/defense_for_ai_lab/practice/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). 干扰 AI 推理是坏事吗？— AI 推理屏障正反方辩论 | 果蝇实验室。", "title_ko": "마지막 장 · 실전 연습장 — 시험 보안 운영실 | AI 추론 장벽 토론", "series_ko": "AI의 추론을 방해하는 것은 나쁜가? — AI 추론 장벽 찬반 토론 | 초파리 연구실", "suggestedCitation_ko": "안상선 (2026). AI의 추론을 방해하는 것은 나쁜가? — AI 추론 장벽 찬반 토론 | 초파리 연구실.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>作者 · 安相善（<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">简介</a>） · M-Robo 公司 CEO</footer>
+</div>
+<script>
+(function(){'use strict';
+var $=function(i){return document.getElementById(i)};var CH='../assets/chars/';
+function pct(v,d){return (v*100).toFixed(d==null?1:d)+'%'}
+function card(id,v,c){var e=$(id);e.querySelector('b').textContent=v;e.className='card'+(c?' '+c:'')}
+function talk(id,L){$(id).innerHTML=L.map(function(l){return '<div><img src="'+CH+l[0]+'/E'+l[1]+'.webp" alt=""><span><b>'+l[2]+':</b> '+l[3]+'</span></div>'}).join('')}
+function pass(id,m,ok){if(ok)$(id).querySelector('[data-m="'+m+'"]').classList.add('pass')}
+function bars(svg,items,max){var h='',n=items.length,bh=Math.min(34,190/n-8);items.forEach(function(it,i){var y=14+i*(200/n),w=(300)*Math.max(0,it[1])/max;
+  h+='<text x="128" y="'+(y+bh/2+4)+'" text-anchor="end" font-size="12" fill="#1f2330">'+it[0]+'</text><rect x="136" y="'+y+'" width="300" height="'+bh+'" fill="#f6f7fb"/><rect x="136" y="'+y+'" width="'+w+'" height="'+bh+'" fill="'+it[2]+'"/><text x="'+(140+w)+'" y="'+(y+bh/2+4)+'" font-size="12" font-weight="700">'+it[3]+'</text>'});$(svg).innerHTML=h}
+function axes(xl,yl){return '<line x1="40" y1="200" x2="450" y2="200" stroke="#dfe3ec"/><line x1="40" y1="10" x2="40" y2="200" stroke="#dfe3ec"/><text x="450" y="222" font-size="11" text-anchor="end" fill="#5d6475">'+xl+'</text><text x="44" y="16" font-size="11" fill="#5d6475">'+yl+'</text>'}
+
+/* 탭: 주소 끝 #탭이름 */
+var touched={exam:false,edge:false,gate:false};
+function tab(t){if(!$('s-'+t))t='exam';document.querySelectorAll('.scene').forEach(function(s){s.classList.toggle('on',s.id==='s-'+t)});document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.t===t)})}
+window.addEventListener('hashchange',function(){tab(location.hash.slice(1))});tab(location.hash.slice(1)||'exam');
+
+/* ===== 장면 1 ===== */
+var ATK=[{k:'L',n:'公开AI',p:0.70,pr:0.80,nt:0,g:0},{k:'CP',n:'商用（有政策）',p:0.30,pr:0.40,nt:0.95,g:0.80},{k:'CN',n:'商用（无政策）',p:0.30,pr:0.40,nt:0,g:0.80},{k:'E',n:'加密应用',p:0.30,pr:0.40,nt:0,g:0}];
+var COST={patch:2,rot:2,notice:1,gate:5};
+function leak(a,o){var b=[];if(o.patch)b.push((o.rot?a.pr:a.p)*(o.crop?0.5:1));if(o.notice)b.push(a.nt*(o.crop?0.5:1));if(o.gate)b.push(a.g*(o.crop?0.7:1));return b.reduce(function(m,v){return m*(1-v)},1)}
+function shares(){var l=+$('x-l').value/100,e=+$('x-e').value/100,r=Math.max(0,1-l-e);return [l,r/2,r/2,e]}
+function evalX(o,sh){var v=ATK.map(function(a){return leak(a,o)}),w=v.reduce(function(s,x,i){return s+x*sh[i]},0);return {v:v,w:w}}
+function cost(o){return (o.patch?2:0)+(o.patch&&o.rot?2:0)+(o.rot&&!o.patch?2:0)+(o.notice?1:0)+(o.gate?5:0)}
+function combos(crop){var out=[];for(var m=0;m<16;m++){var o={patch:!!(m&1),rot:!!(m&2),notice:!!(m&4),gate:!!(m&8),crop:crop};out.push(o)}return out}
+function best(sh,crop){var bb=null;combos(crop).forEach(function(o){if(cost(o)>6)return;var r=evalX(o,sh);if(!bb||r.w<bb.w-1e-12||(Math.abs(r.w-bb.w)<1e-12&&cost(o)<cost(bb.o)))bb={o:o,w:r.w}});return bb}
+var prevCropOff=null;
+function drawX(){
+  $('x-l-o').textContent=$('x-l').value+'%';$('x-e-o').textContent=$('x-e').value+'%';
+  var crop=$('x-crop').checked,o={patch:$('x-patch').checked,rot:$('x-rot').checked,notice:$('x-notice').checked,gate:$('x-gate').checked,crop:crop};
+  var sh=shares(),r=evalX(o,sh),c=cost(o),bb=best(sh,crop);
+  var wi=0;r.v.forEach(function(x,i){if(sh[i]>0&&(sh[wi]===0||x>r.v[wi]))wi=i});
+  card('xc1',pct(r.w),r.w>0.3?'bad':r.w>0.1?'warn':'good');card('xc2',ATK[wi].n+' '+pct(r.v[wi],0),r.v[wi]>0.3?'bad':'warn');
+  card('xc3',c+' / 6',c>6?'bad':'');var gap=r.w-bb.w;card('xc4',c>6?'超出预算':(gap<=0.005?'最优！':'+'+(gap*100).toFixed(1)+'%p'),c>6?'bad':gap<=0.005?'good':'warn');
+  bars('xg1',ATK.map(function(a,i){return [a.n+' ('+Math.round(sh[i]*100)+'%)',r.v[i],r.v[i]>0.3?'#d23c3c':r.v[i]>0.05?'#c7860b':'#1d9b5f',pct(r.v[i],1)]}),1);
+  // 산점도
+  var h=axes('预算 →','加权泄露'),mx=11;
+  h+='<line x1="'+(40+410*6/mx)+'" y1="10" x2="'+(40+410*6/mx)+'" y2="200" stroke="#d23c3c" stroke-dasharray="4 3"/><text x="'+(44+410*6/mx)+'" y="24" font-size="11" fill="#d23c3c">预算 6</text>';
+  combos(crop).forEach(function(q){var e=evalX(q,sh),cx=40+410*cost(q)/mx,cy=200-190*e.w;h+='<circle cx="'+cx+'" cy="'+cy+'" r="4" fill="#aab0bf"/>'});
+  var bx=40+410*cost(bb.o)/mx,by=200-190*bb.w;h+='<text x="'+bx+'" y="'+(by+5)+'" text-anchor="middle" font-size="18" fill="#c7860b">★</text>';
+  h+='<circle cx="'+(40+410*c/mx)+'" cy="'+(200-190*r.w)+'" r="7" fill="none" stroke="#2f6fdb" stroke-width="3"/>';
+  for(var t=0;t<=10;t+=2)h+='<text x="'+(40+410*t/mx)+'" y="214" font-size="10" text-anchor="middle" fill="#5d6475">'+t+'</text>';
+  $('xg2').innerHTML=h;
+  var opt=c<=6&&gap<=0.005;
+  talk('xt',[['doctor',opt?'16':'09','博士',opt?'这是预算内最低的组合。不过请确认最弱路径（'+ATK[wi].n+'）。':'换个组合，试着接近★。别只看平均值。'],
+    ['haru','07','Haru','加权平均泄露 '+pct(r.w)+'，预算 '+c+' 已用。'],
+    ['fruitfly','09','果蝇',crop?'打开裁切拍摄后，补丁和须知的效力几乎减半。':(o.gate?'关口很贵，却碰不到公开 AI 和加密应用。这份价值值得吗？':'打开裁切拍摄看看。这个数字撑得住吗？')],
+    ['jupanbot',o.gate?'19':'12','算盘宝',o.gate?'关口最贵，所以肯定最好！':'屏障越多肯定越好！']]);
+  if(touched.exam){
+    pass('xm',1,opt&&!crop);
+    if(!crop)prevCropOff={key:JSON.stringify([o.patch,o.rot,o.notice,o.gate]),w:r.w};
+    else if(prevCropOff&&prevCropOff.key===JSON.stringify([o.patch,o.rot,o.notice,o.gate])&&r.w>prevCropOff.w+1e-9&&(o.patch||o.notice))pass('xm',2,true);
+    pass('xm',3,opt&&sh[0]>=0.5);
+  }
+}
+['x-l','x-e','x-crop','x-patch','x-rot','x-notice','x-gate'].forEach(function(id){$(id).addEventListener('input',function(){touched.exam=true;drawX()})});
+drawX();
+
+/* ===== 장면 2 ===== */
+var M={A:{w:[2,1],b:-3},B:{w:[1,2],b:-2.5},C:{w:[2,-2],b:-1}};
+function sg(v){return v>0?1:v<0?-1:0}
+function dir(s){var a=M.A.w.map(sg);if(s==='A')return a.map(function(v){return -v});var c=M.C.w.map(sg);return [sg(a[0]+c[0]),sg(a[1]+c[1])].map(function(v){return -v})}
+function sc(k,e,s){var d=dir(s),p=[2+e*d[0],1+e*d[1]];return M[k].w[0]*p[0]+M[k].w[1]*p[1]+M[k].b}
+function minEps(k,s){var d=dir(s),dd=M[k].w[0]*d[0]+M[k].w[1]*d[1],s0=sc(k,0,s);return dd<0?s0/(-dd):Infinity}
+function drawY(){
+  var t=$('y-t').value,s=$('y-s').value,e=+$('y-e').value;$('y-e-o').textContent=e.toFixed(2);
+  var v={A:sc('A',e,s),B:sc('B',e,s),C:sc('C',e,s)},me=minEps(t,s);
+  var fl=['A','B','C'].filter(function(k){return v[k]<=0});
+  card('yc1',v[t].toFixed(2),v[t]<=0?'good':'');card('yc2',fl.length?fl.join('·'):'无','');card('yc3',isFinite(me)?me.toFixed(2):'不可能',isFinite(me)?'':'bad');
+  card('yc4',e<=0.3?'几乎看不见':e<=0.7?'少许':e<=1.1?'显眼':'大幅',e<=0.3?'good':e<=0.7?'warn':'bad');
+  var h='<line x1="40" y1="115" x2="450" y2="115" stroke="#1f2330"/>';['A','B','C'].forEach(function(k,i){var y=30+i*60,val=v[k],x0=245,w=Math.max(-200,Math.min(200,val*60));
+    h+='<text x="34" y="'+(y+18)+'" text-anchor="end" font-size="12">AI-'+k+'</text><rect x="'+(w<0?x0+w:x0)+'" y="'+y+'" width="'+Math.abs(w)+'" height="28" fill="'+(val>0?'#1d9b5f':'#d23c3c')+'"/><text x="'+(x0+w+(w<0?-4:4))+'" y="'+(y+18)+'" font-size="12" font-weight="700" text-anchor="'+(w<0?'end':'start')+'">'+val.toFixed(2)+'</text>'});
+  h+='<line x1="245" y1="20" x2="245" y2="210" stroke="#5d6475" stroke-dasharray="3 3"/><text x="249" y="222" font-size="10" fill="#5d6475">0（边界）</text>';$('yg1').innerHTML=h;
+  var g=axes('ε →','得分'),y0=105;g+='<line x1="40" y1="'+y0+'" x2="450" y2="'+y0+'" stroke="#d23c3c" stroke-dasharray="4 3"/>';
+  var pts=[];for(var i=0;i<=40;i++){var ee=i*0.05;pts.push((40+410*ee/2)+','+(y0-40*sc(t,ee,s)))}g+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="#2f6fdb" stroke-width="2.5"/>';
+  g+='<circle cx="'+(40+410*e/2)+'" cy="'+(y0-40*v[t])+'" r="6" fill="#e0662f"/>';for(var q=0;q<=2;q+=0.5)g+='<text x="'+(40+410*q/2)+'" y="214" font-size="10" text-anchor="middle" fill="#5d6475">'+q+'</text>';
+  $('yg2').innerHTML=g;
+  talk('yt',[['doctor',v[t]<=0?'10':'09','博士',v[t]<=0?'翻转了。但人眼也能察觉吗？':'只有目标 AI 的得分降到 0 以下，判定才会改变。'],['haru','07','Haru','AI-'+t+' 得分 '+v[t].toFixed(2)+'，最小 ε '+(isFinite(me)?me.toFixed(2):'无')+'。'],
+    ['fruitfly',isFinite(me)?'09':'16','果蝇',isFinite(me)?'其他 AI 呢？只翻转一个，在考场上是不够的。':'方向与边界平行，推得再多也没用。这是迁移失败。'],['jupanbot','19','算盘宝','把 ε 推到最大，全都翻转！']]);
+  if(touched.edge){pass('ym',1,s==='A'&&t==='A'&&v.A<=0&&Math.abs(e-minEps('A','A'))<=0.03);pass('ym',2,s==='A'&&t==='C'&&e>=1.5&&v.C>0);
+    pass('ym',3,s==='ens'&&v.A<=0&&v.C<=0&&Math.abs(e-Math.max(minEps('A','ens'),minEps('C','ens')))<=0.03)}
+}
+['y-t','y-s','y-e'].forEach(function(id){$(id).addEventListener('input',function(){touched.edge=true;drawY()})});drawY();
+
+/* ===== 장면 3 ===== */
+var seed=1;function rnd(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+function nrm(){var u=1-rnd(),v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function batch(n,mix,sh){var a=[],k=Math.round(n*mix);for(var i=0;i<n;i++)a.push(i<k?sh+nrm():nrm());return a.sort(function(p,q){return p-q})}
+function D(a,b){var i=0,j=0,n=a.length,m=b.length,d=0;while(i<n&&j<m){var v=Math.min(a[i],b[j]);while(i<n&&a[i]<=v)i++;while(j<m&&b[j]<=v)j++;d=Math.max(d,Math.abs(i/n-j/m))}return d}
+function trial(n,mix,sh,ca,N){seed=12345;var c=ca*Math.sqrt(2/n),hit=0,fa=0;for(var i=0;i<N;i++){var a=batch(n,0,0);if(D(a,batch(n,mix,sh))>c)hit++;if(D(a,batch(n,0,0))>c)fa++}return {hit:hit/N,fa:fa/N,c:c}}
+function drawZ(){
+  var mix=+$('z-mix').value,sh=+$('z-sh').value,ca=+$('z-a').value,n=+$('z-n').value;
+  $('z-mix-o').textContent=(mix*100).toFixed(1)+'%';$('z-sh-o').textContent=sh.toFixed(1);$('z-n-o').textContent=n;
+  var r=trial(n,mix,sh,ca,100),loss=Math.round((1-r.hit)*100*10+r.fa*100);
+  card('zc1',pct(r.hit,0),r.hit>=0.9?'good':r.hit>=0.5?'warn':'bad');card('zc2',pct(r.fa,0),r.fa<=0.06?'good':'bad');card('zc3',loss,'');card('zc4',r.c.toFixed(3),'');
+  bars('zg1',[['正常批次误拦',r.hit,'#1d9b5f',pct(r.hit,0)],['攻击批次拦截',r.fa,'#d23c3c',pct(r.fa,0)]],1);
+  var g=axes('批次大小 →','拦截率'),pts=[];for(var k=200;k<=4000;k+=400){var q=trial(k,mix,sh,ca,30);pts.push([40+410*(k-200)/3800,200-190*q.hit])}
+  g+='<polyline points="'+pts.map(function(p){return p.join(',')}).join(' ')+'" fill="none" stroke="#2f6fdb" stroke-width="2.5"/><line x1="40" y1="'+(200-190*0.9)+'" x2="450" y2="'+(200-190*0.9)+'" stroke="#1d9b5f" stroke-dasharray="4 3"/><text x="446" y="'+(196-190*0.9)+'" font-size="10" text-anchor="end" fill="#1d9b5f">90%</text>';
+  g+='<circle cx="'+(40+410*(n-200)/3800)+'" cy="'+(200-190*r.hit)+'" r="6" fill="#e0662f"/>';$('zg2').innerHTML=g;
+  talk('zt',[['doctor',r.hit>=0.9&&r.fa<=0.06?'16':'09','博士',r.hit>=0.9&&r.fa<=0.06?'攻击几乎全部拦截，正常几乎全部放行。这个阈值变了会怎样？':'把拦截率和误拦率一起看。只让一个变好很容易。'],
+    ['haru','07','Haru','100 个批次中 '+Math.round(r.hit*100)+'个攻击批次被拦截，正常批次 '+Math.round(r.fa*100)+'个被误拦，损失 '+loss+'。'],
+    ['fruitfly','09','果蝇',mix<=0.02?'少量混入几乎抓不到。骗子会选这条路。':'把混入比例降到 1~2% 会怎样？'],['jupanbot','12','算盘宝','阈值设为 10%，全都被拦！']]);
+  if(touched.gate){pass('zm',1,r.hit>=0.9&&r.fa<=0.06);pass('zm',2,mix<=0.02&&r.hit<0.3);pass('zm',3,sh<=2&&r.hit>=0.9)}
+}
+var zt;['z-mix','z-sh','z-a','z-n'].forEach(function(id){$(id).addEventListener('input',function(){touched.gate=true;clearTimeout(zt);zt=setTimeout(drawZ,120)})});drawZ();
+window.PRACTICE={best:best,evalX:evalX,cost:cost,minEps:minEps,trial:trial,shares:shares};
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body></html>
